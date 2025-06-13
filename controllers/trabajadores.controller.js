@@ -35,11 +35,15 @@ exports.crearTrabajador = async (req, res) => {
 // Obtener todos los trabajadores
 exports.getTrabajadores = async (req, res) => {
   try {
-    const { empresa } = req.query;
+    const { empresa,  profesion} = req.query;
 
     const where = {};
     if (empresa) {
        where.id_empresa = parseInt(empresa);
+    }
+
+    if (profesion) {
+       where.profesion = profesion;
     }
 
     const lista = await Trabajador.findAll({

@@ -546,6 +546,7 @@ window.addEventListener("DOMContentLoaded", () => {
     sec.style.display = "none";
   });
 });
+
 async function verDetallesIncidencia(idIncidencia) {
   const fila = document.querySelector(`tr[data-id-incidencia="${idIncidencia}"]`);
   const existente = fila.nextElementSibling;
@@ -582,8 +583,8 @@ async function verDetallesIncidencia(idIncidencia) {
           <thead>
             <tr>
               <th>Vivienda</th>
-              <th>Trabajador</th>
-              <th>Fecha visita</th>
+              <th>Asignar Trabajador</th>
+              <th>Asignar Fecha visita</th>
               <th>Descripción</th>
               <th>¿Solucionada?</th>
             </tr>
@@ -600,12 +601,20 @@ async function verDetallesIncidencia(idIncidencia) {
                   disabled>
               </td>
               <td>
-                <select name="id_trabajador">
-                  ${trabajadores.map(t => `
-                    <option value="${t.id}" ${t.id === incidencia.id_trabajador ? 'selected' : ''}>
-                      ${t.nombre} ${t.apellidos}
-                    </option>
-                  `).join('')}
+                <select id="selectOficio" onchange="filtrarPorProfesion()">
+                  <option value="">-- Selecciona una profesión --</option>
+                  <option value="carpintero">Carpintero</option>
+                  <option value="electricista">Electricista</option>
+                  <option value="fontanero">Fontanero</option>
+                  <option value="cerrajero">Cerrajero</option>
+                  <option value="pintor">Pintor</option>
+                  <option value="cristalero">Cristalero</option>
+                  <option value="servicio técnico">Servicio Técnico</option>
+                  <option value="transportista">Transportista</option>
+                </select>
+                <select name="id_trabajador" id="id_trabajador">
+                
+                
                 </select>
               </td>
               <td>
@@ -631,6 +640,22 @@ async function verDetallesIncidencia(idIncidencia) {
   } catch (err) {
     console.error('Error al cargar detalles de incidencia:', err);
   }
+}
+
+async function filtrarPorProfesion() {
+  const profesion = document.getElementById('selectOficio').value;
+  const res = await fetch(`/api/trabajadores?profesion=${encodeURIComponent(profesion)}`);
+  console.log("El res: ", res)
+  const listadoTrabajadores = await res.json();
+
+  console.log("lista de trabajadores", listadoTrabajadores)
+
+  document.getElementById('id_trabajador').innerHTML =
+
+    `<option value="">--Selecciona un trabajador--</option>
+      ${listadoTrabajadores.map(t => `
+        <option value="${t.id}">${t.nombre} ${t.apellidos}</option>
+      `).join('')}`
 }
 
 async function guardarIncidencia(e, id) {
