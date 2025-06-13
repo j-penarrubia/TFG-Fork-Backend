@@ -577,6 +577,16 @@ async function verDetallesIncidencia(idIncidencia) {
     const celda = document.createElement('td');
     celda.setAttribute('colspan', 4);
 
+    const obtenerNombreTrabajador = (id) => {
+      const t = trabajadores.find(t => t.id === id);
+      return t ? `${t.nombre} ${t.apellidos}` : `#${id || 'N/A'}`;
+    };
+
+    const obtenerProfesionTrabajador = (id) => {
+      const t = trabajadores.find(t => t.id === id);
+      return t ? `${t.profesion}` : `#${id || 'N/A'}`;
+    };
+
     celda.innerHTML = `
       <form onsubmit="guardarIncidencia(event, ${idIncidencia})">
         <table class="inner-table">
@@ -613,8 +623,7 @@ async function verDetallesIncidencia(idIncidencia) {
                   <option value="transportista">Transportista</option>
                 </select>
                 <select name="id_trabajador" id="id_trabajador">
-                
-                
+
                 </select>
               </td>
               <td>
@@ -627,10 +636,48 @@ async function verDetallesIncidencia(idIncidencia) {
                 <input type="checkbox" name="solucionada" ${incidencia.solucionada ? 'checked' : ''}>
               </td>
             </tr>
+            <tr>
+              <td colspan="5" style="background-color: white; border-bottom: none;">
+                <br>
+                  <button type="submit">Guardar cambios</button>
+                <br>
+              </td>
+
+            </tr>
+            ${incidencia.seguimiento && incidencia.seguimiento.length > 0 ? `
+          <tr>
+            <td colspan="5" style="font-size: 1.2em; background-color: white; font-weight: bold; padding: 8px; border-top: none;">
+              Seguimiento de la incidencia
+            </td>
+          </tr>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Trabajador</th>
+              <th>Profesión</th>
+              <th colspan="2">Mensaje</th>
+            </tr>
+          </thead>
+          ${incidencia.seguimiento.map(s => `
+            <tr>
+              <td>
+                <strong>${new Date(s.fecha).toLocaleString()}</strong>
+              </td>
+              <td>
+                ${obtenerNombreTrabajador(s.trabajador)}
+              </td>
+              <td>
+                ${obtenerProfesionTrabajador(s.trabajador)}
+              </td>
+              <td colspan="2">
+                ${s.mensaje}
+              </td>
+            </tr>
+          `).join('')}
+        ` : ''}
           </tbody>
         </table>
-        <br>
-        <button type="submit">Guardar cambios</button>
+        
       </form>
     `;
 
@@ -641,6 +688,8 @@ async function verDetallesIncidencia(idIncidencia) {
     console.error('Error al cargar detalles de incidencia:', err);
   }
 }
+
+
 
 async function filtrarPorProfesion() {
   const profesion = document.getElementById('selectOficio').value;
