@@ -91,9 +91,9 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false) {
     labelDescripcion.textContent = 'Descripción:';
     const textarea = document.createElement('textarea');
     textarea.name = 'descripcion';
-    textarea.rows = 3;
+    textarea.rows = 2;
     textarea.value = incidencia.descripcion || '';
-    textarea.disabled = deshabilitado;
+    textarea.disabled = true;
     labelDescripcion.appendChild(document.createElement('br'));
     labelDescripcion.appendChild(textarea);
     labelDescripcion.disabled = deshabilitado;
@@ -113,6 +113,19 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false) {
     labelFecha.disabled = deshabilitado;
     form.appendChild(labelFecha);
     form.appendChild(document.createElement('br'));
+
+    const labelSeguimiento = document.createElement('label');
+    labelSeguimiento.textContent = 'Evolución de la incidencia';
+    const seguimiento =document.createElement('textarea');
+    seguimiento.name = 'seguimiento';
+    seguimiento.rows = 3;
+    seguimiento.value = '';
+    seguimiento.disabled = deshabilitado;
+    labelSeguimiento.appendChild(document.createElement('br'));
+    labelSeguimiento.appendChild(seguimiento);
+    form.appendChild(labelSeguimiento);
+    form.appendChild(document.createElement('br'));
+
 
     const labelSolucionada = document.createElement('label');
     labelSolucionada.textContent = 'Solucionada: ';
