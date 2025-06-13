@@ -76,11 +76,11 @@ exports.getIncidencias = async (req, res) => {
           {
             model: vivienda,
             as: "vivienda"
-          }, 
+          },
         ],
         order: [['created_at', 'ASC']]
       });
-      
+
       res.status(200).json(incidencias);
     }
   } catch (error) {
@@ -97,6 +97,9 @@ exports.updateIncidencia = async (req, res) => {
     const incidenciaExistente = await incidencia.findByPk(id);
     if (!incidenciaExistente) {
       return res.status(404).json({ error: 'Incidencia no encontrada' });
+    }
+    if (incidenciaExistente.solucionada === true) {
+      reabierta = true;
     }
 
     await incidencia.update(

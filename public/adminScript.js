@@ -73,7 +73,6 @@ function mostrarSeccionTrabajadores() {
 }
 
 
-
 // Cargar trabajadores
 async function cargarTrabajadores() {
   try {
@@ -592,11 +591,13 @@ async function verDetallesIncidencia(idIncidencia) {
           <tbody>
             <tr>
               <td>
-                <select name="id_vivienda">
-                  ${viviendas.map(v => `
-                    <option value="${v.id}" ${v.id === incidencia.id_vivienda ? 'selected' : ''}>${v.direccion}</option>
-                  `).join('')}
-                </select>
+                <input type="text" 
+                  name="id_vivienda" 
+                  value="${(() => {
+        const v = viviendas.find(v => v.id === incidencia.id_vivienda);
+        return v ? `${v.direccion}, Esc. ${v.escalera}, ${v.piso}º${v.letra}` : '';
+      })()}" 
+                  disabled>
               </td>
               <td>
                 <select name="id_trabajador">
@@ -611,7 +612,7 @@ async function verDetallesIncidencia(idIncidencia) {
                 <input type="datetime-local" name="fecha_visita" value="${incidencia.fecha_visita ? toDatetimeLocalString(new Date(incidencia.fecha_visita)) : ''}">
               </td>
               <td>
-                <textarea name="descripcion" rows="2">${incidencia.descripcion || ''}</textarea>
+                <textarea name="descripcion" rows="2" disabled>${incidencia.descripcion || ''}</textarea>
               </td>
               <td style="text-align: center;">
                 <input type="checkbox" name="solucionada" ${incidencia.solucionada ? 'checked' : ''}>
@@ -685,7 +686,7 @@ async function cargarIncidencias() {
       const tr = document.createElement('tr');
       tr.setAttribute('data-id-incidencia', i.id);
       tr.innerHTML = `
-        <td>${vivienda?.direccion || 'Sin dirección'}</td>
+        <td>${vivienda.direccion}, Esc. ${vivienda.escalera}, ${vivienda.piso}º${vivienda.letra}</td>
         <td>${trabajador ? `${trabajador.nombre} ${trabajador.apellidos}` : 'Sin trabajador'}</td>
         <td>${i.solucionada ? 'Sí' : 'No'}</td>
         <td><button onclick="verDetallesIncidencia(${i.id})">Ver detalles</button></td>
