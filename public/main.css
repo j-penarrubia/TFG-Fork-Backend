@@ -74,7 +74,7 @@
   border: 2px solid #002f4b;
   font-weight: bold;
   transition: 0.3s;
-  margin-top: 10px;
+  margin-top: 100px;
 }
 
 .hero-button:hover {
@@ -333,21 +333,7 @@
   color: white;
 }
 
-.card, .card-form {
-  background: linear-gradient(135deg, #ffffff, #f4f4f4); /* Fondo con degradado suave */
-  padding: 2em;
-  width: auto;
-  max-width: 600px;
-  text-align: center;
-  border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra más suave */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
 
-.card:hover, .card-form:hover {
-  transform: translateY(-8px); /* Se levanta un poco */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
-}
 
 /* Mejoras para las tablas */
 .card__table {

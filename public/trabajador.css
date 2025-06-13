@@ -1,70 +1,29 @@
-body, html {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    font-family: sans-serif;
+
+
+/* --- CARD-FORM (estilo de contenedor de incidencias) --- */
+.card, .card-form {
+  background: linear-gradient(135deg, #ffffff, #f4f4f4); /* Fondo con degradado suave */
+  padding: 2em;
+  width: auto;
+  max-width: 600px;
+  text-align: center;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra más suave */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.contenedor {
-    display: flex;
-    height: 100vh;
+.card:hover, .card-form:hover {
+  transform: translateY(-8px); /* Se levanta un poco */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+/* --- EFECTO DE ENLACE ACTIVO --- */
+.nav-links a.active {
+  text-decoration: underline;
 }
 
-.sidebar {
-    width: 250px;
-    background-color: #4ec4a6;
-    color: white;
-    padding: 1.5rem;
-    box-sizing: border-box;
-    text-align: center;
+/* --- EFECTO SCROLL SUAVE --- */
+html {
+  scroll-behavior: smooth;
+  padding-top: 70px;
 }
 
-.sidebar img {
-    width: 100%;
-    border-radius: 8px;
-    margin-bottom: 1rem;
-}
-
-.sidebar nav ul {
-    list-style: none;
-    padding: 0;
-}
-
-.sidebar nav ul li {
-    margin-top: 1rem;
-}
-
-.sidebar nav ul li a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-.sidebar nav ul li a.active {
-    text-decoration: underline;
-}
-
-.contenido {
-    flex: 1;
-    padding: 2rem;
-    background-color: #f8f8f8;
-    overflow-y: auto;
-}
-
-.inner {
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-#listaIncidencias li,
-#incidenciasResueltas li {
-    margin-bottom: 1rem;
-    display: flex !important;                
-    flex-direction: column !important;       
-}
-
-form {
-    width: 100%;
-    box-sizing: border-box;
-    margin-top: 10px;
-}
