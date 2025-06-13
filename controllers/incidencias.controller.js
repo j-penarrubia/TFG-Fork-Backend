@@ -92,14 +92,26 @@ exports.getIncidencias = async (req, res) => {
 exports.updateIncidencia = async (req, res) => {
   try {
     const id = req.params.id;
-    const { descripcion, id_trabajador, fecha_visita, solucionada } = req.body;
+    const { descripcion, id_trabajador, fecha_visita, seguimiento, solucionada } = req.body;
 
     const incidenciaExistente = await incidencia.findByPk(id);
     if (!incidenciaExistente) {
       return res.status(404).json({ error: 'Incidencia no encontrada' });
     }
-    if (incidenciaExistente.solucionada === true) {
+    if (incidenciaExistente.solucionada === true && solucionada === false) {
       reabierta = true;
+    }
+
+    let historialActual = incidenciaExistente.seguimiento || [];
+
+    if (seguimiento && seguimiento.trim() !== '') {
+      const nuevoRegistro = {
+        fecha: new Date().toISOString(),
+        trabajador: id_trabajador || null,
+        mensaje: seguimiento.trim()
+      };
+
+      historialActual.push(nuevoRegistro);
     }
 
     await incidencia.update(
@@ -107,7 +119,8 @@ exports.updateIncidencia = async (req, res) => {
         id_trabajador,
         descripcion,
         fecha_visita,
-        solucionada
+        solucionada,
+        seguimiento: historialActual
       },
       { where: { id } }
     );

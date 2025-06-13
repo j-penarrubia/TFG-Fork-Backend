@@ -50,7 +50,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         formularioAbierto = null;
                     }
 
-                    const form = crearFormularioIncidencia(v, v.solucionada === true);
+                    const form = crearFormularioIncidencia(v, v.solucionada === true, id_trabajador);
                     li.appendChild(form);
                     formularioAbierto = form;
                 });
@@ -80,7 +80,7 @@ function formatearFechaParaInput(fechaISO) {
     return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 
-function crearFormularioIncidencia(incidencia, deshabilitado = false) {
+function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabajador) {
     const form = document.createElement('form');
     form.style.border = '1px solid #ccc';
     form.style.padding = '10px';
@@ -158,8 +158,10 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false) {
         e.preventDefault();
 
         const datos = {
+            id_trabajador: id_trabajador,
             descripcion: textarea.value,
             fecha_visita: inputFecha.value,
+            seguimiento: seguimiento.value,
             solucionada: checkbox.checked
         };
 
