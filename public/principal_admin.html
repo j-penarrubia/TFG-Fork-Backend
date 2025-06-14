@@ -7,58 +7,41 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
   <link rel="stylesheet" href="main.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 </head>
 
 <body>
 
   <!-- Barra superior -->
   <header class="navbar">
-    <div class="logo">Gestiones Tarealba</div>
+     <div class="logo">
+      <img src="./images/logo.png" alt="Logotipo Gestiones Tarealba" class="logo-imagen">
+    </div>
     <nav class="nav-links">
-      <ul>
-        <li class="dropdown">
-          <a href="#">Empresas</a>
-          <ul class="submenu">
-            <li><a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionEmpresas');">Ver empresas</a></li>
-            <li><a href="#" onclick="event.preventDefault(); mostrarSubseccion('formEmpresa');">Agregar empresa</a></li>
-          </ul>
-        </li>
-        <li class="dropdown">
-          <a href="#">Trabajadores</a>
-          <ul class="submenu">
-            <li><a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionTrabajadores');">Ver
-                trabajadores</a></li>
-            <li><a href="#" onclick="event.preventDefault(); mostrarSubseccion('formTrabajador');">Agregar
-                trabajador</a></li>
-          </ul>
-        </li>
-        <li class="dropdown">
-          <a href="#">Viviendas</a>
-          <ul class="submenu">
-            <li><a href="#" onclick="event.preventDefault(); mostrarSeccion('crearVivienda');">Ver viviendas</a></li>
-            <li><a href="#" onclick="event.preventDefault(); mostrarSubseccion('formVivienda');">Agregar vivienda</a>
-            </li>
-          </ul>
-        </li>
-        <li class="dropdown">
-          <a href="#">Inquilinos</a>
-          <ul class="submenu">
-            <li><a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionInquilinos');">Ver inquilinos</a>
-            </li>
-            <li><a href="#" onclick="event.preventDefault(); mostrarSubseccion('formInquilino');">Agregar inquilino</a>
-            </li>
-          </ul>
-        </li>
-        <li class="dropdown">
-          <a href="#">Incidencias</a>
-          <ul class="submenu">
-            <li><a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionIncidencias')">Ver incidencias</a>
-            </li>
-          </ul>
-        </li>
-        <li><a class="user-icon">👤 Admin</a></li>
-      </ul>
-    </nav>
+    <ul>
+      <div id="resaltador-menu"></div>
+      <li>
+        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionEmpresas');">Empresas</a>
+      </li>
+      <li>
+        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionTrabajadores');">Trabajadores</a>
+      </li>
+      <li>
+        <a href="#" onclick="event.preventDefault(); mostrarSeccion('crearVivienda');">Viviendas</a>
+      </li>
+      <li>
+        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionInquilinos');">Inquilinos</a>
+      </li>
+      <li>
+        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionIncidencias');">Incidencias</a>
+      </li>
+      <li>
+        <a class="user-icon">👤 Admin</a>
+      </li>
+    </ul>
+    <div id="resaltador-menu"></div>
+  </nav>
   </header>
 
   <!-- Sección principal con imagen -->
@@ -92,9 +75,10 @@
 
   <!-- Contenido principal -->
   <section id="main">
-    <div class="inner">
+    <div class="inner con-espacio-navbar">
       <!-- Empresas -->
-      <section id="seccionEmpresas" class="seccion-completa" style="display: none">
+        <section id="seccionEmpresas" class="seccion-completa" style="display: none;">
+
         <h2 class="titulo-seccion">Empresas</h2>
         <button class="boton-agregar" onclick="mostrarSubseccion('formEmpresa')" data-tooltip="Agregar nuevo">
           <span class="material-symbols-outlined">add</span>
@@ -119,7 +103,7 @@
         </div>
 
 
-        <div id="formEmpresa" class="seccion-completa" style="display: none">
+        <div id="formEmpresa" style="display: none">
           <form id="formEmpresaForm">
             <label for="nombre">Nombre:</label><br />
             <input type="text" id="nombre" name="nombre" required /><br /><br />
@@ -306,6 +290,17 @@
     </div>
   </section>
 
+  <script>
+    // Mostrar solo la sección activa
+    function mostrarSeccion(id) {
+        document.querySelectorAll('.opciones > div').forEach(sec => {
+            sec.style.display = sec.id === id ? 'block' : 'none';
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.classList.toggle('active', link.getAttribute('onclick').includes(id));
+        });
+    }
+    </script>
   <script src="adminScript.js"></script>
 </body>
 

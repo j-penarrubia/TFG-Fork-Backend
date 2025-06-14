@@ -257,21 +257,45 @@ async function cargarInquilinos() {
 function mostrarSeccion(id, event = null) {
   if (event) event.preventDefault();
 
-  document.querySelectorAll("#main section").forEach(seccion => {
-    seccion.style.display = "none";
-  });
+  // Ocultamos todas las secciones del #main
+ const secciones = document.querySelectorAll("#main section");
+secciones.forEach(seccion => {
+  if (seccion.style.display !== "none") {
+    // Ocultar con animación de salida
+    gsap.to(seccion, {
+      opacity: 0,
+      y: 20,
+      duration: 0.3,
+      ease: "power2.in",
+      onComplete: () => {
+        seccion.style.display = "none";
+      }
+    });
+  } else {
+    seccion.style.display = "none"; // por si acaso
+  }
+});
 
+  // Ocultamos el panel principal y el hero (pantalla de inicio)
   const hero = document.querySelector(".hero");
   const opciones = document.querySelector(".opciones");
   if (hero) hero.style.display = "none";
   if (opciones) opciones.style.display = "none";
 
+  // Mostramos la sección solicitada
   const objetivo = document.getElementById(id);
   if (objetivo) {
-    objetivo.style.display = "block";
+    setTimeout(() => {
+  objetivo.style.display = "block";
+  gsap.fromTo(objetivo, 
+    { opacity: 0, y: 30 },
+    { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
+  );
+}, 300); // espera a que termine la animación de salida
 
+
+    // Si viene de una tarjeta (card), hacemos scroll al título
     const desdeCard = event?.target?.closest(".card");
-
     if (desdeCard) {
       const titulo = objetivo.querySelector("h1, h2, h3");
       if (titulo) {
@@ -282,18 +306,25 @@ function mostrarSeccion(id, event = null) {
     }
   }
 
-  document.querySelectorAll("#nav ul li a").forEach(link => {
-    link.classList.remove("active");
-  });
+  // Quitamos la clase activa de todos los enlaces del menú
+document.querySelectorAll(".nav-links ul li a").forEach(link => {
+  const onclick = link.getAttribute("onclick");
+  const esBotonDeSeccion = onclick && onclick.includes("mostrarSeccion");
+  const activa = esBotonDeSeccion && onclick.includes(id);
+  link.classList.toggle("active", activa);
+  if (activa) moverResaltador(link);
+});
 
-  const enlaceActivo = document.querySelector(`#nav ul li a[onclick*="${id}"]`);
-  if (enlaceActivo) enlaceActivo.classList.add("active");
 
-  if (id === 'seccionEmpresas') mostrarSubseccion('listadoEmpresas');
-  if (id === 'seccionTrabajadores') mostrarSubseccion('listadoTrabajadores');
-  if (id === 'crearVivienda') mostrarSubseccion('listadoViviendas');
-  if (id === 'seccionInquilinos') mostrarSubseccion('listadoInquilinos');
+
+  // Mostrar solo la parte de listado de la sección
+if (id === 'seccionEmpresas') { mostrarSubseccion('listadoEmpresas'); cargarEmpresas(); }
+if (id === 'seccionTrabajadores') { mostrarSubseccion('listadoTrabajadores'); cargarTrabajadores(); }
+if (id === 'crearVivienda') { mostrarSubseccion('listadoViviendas'); cargarViviendas(); }
+if (id === 'seccionInquilinos') { mostrarSubseccion('listadoInquilinos'); cargarInquilinos(); }
+if (id === 'seccionIncidencias') { cargarIncidencias(); }
 }
+
 
 
 function mostrarSubseccion(id) {
@@ -304,7 +335,16 @@ function mostrarSubseccion(id) {
     'listadoInquilinos', 'formInquilino'
   ];
 
-  // Mapeo de formulario → sección que contiene el botón
+  contenedores.forEach(divId => {
+    const div = document.getElementById(divId);
+    if (div) div.style.display = 'none';
+  });
+
+
+  const mostrar = document.getElementById(id);
+  if (mostrar) mostrar.style.display = 'block';
+
+
   const mapaSecciones = {
     formEmpresa: 'seccionEmpresas',
     formTrabajador: 'seccionTrabajadores',
@@ -312,51 +352,19 @@ function mostrarSubseccion(id) {
     formInquilino: 'seccionInquilinos'
   };
 
-  // Averiguamos si el formulario ya estaba visible
-  const mostrar = document.getElementById(id);
-  const estabaVisible = mostrar.style.display === 'block';
-
-  // Ocultamos siempre todas las listas y formularios
-  contenedores.forEach(divId => {
-    const div = document.getElementById(divId);
-    if (div) div.style.display = 'none';
-  });
-
-  // Si el formulario ya estaba abierto, volvemos a la lista
-  if (estabaVisible) {
-    if (id === 'formEmpresa') {
-      document.getElementById('listadoEmpresas').style.display = 'block';
-    } else if (id === 'formTrabajador') {
-      document.getElementById('listadoTrabajadores').style.display = 'block';
-    } else if (id === 'formVivienda') {
-      document.getElementById('listadoViviendas').style.display = 'block';
-    } else if (id === 'formInquilino') {
-      document.getElementById('listadoInquilinos').style.display = 'block';
-    }
-  } else {
-    // Si estaba cerrado, mostramos el formulario
-    mostrar.style.display = 'block';
-  }
-
-  // Ahora actualizamos el icono y tooltip del botón correspondiente
   const seccionBoton = mapaSecciones[id];
   if (seccionBoton) {
     const cont = document.getElementById(seccionBoton);
     const btn = cont.querySelector('.boton-agregar');
     if (btn) {
       const icono = btn.querySelector('.material-symbols-outlined');
-      if (estabaVisible) {
-        // estaba abierto → cerramos → volvemos al "+"
-        btn.setAttribute('data-tooltip', 'Agregar nuevo');
-        icono.textContent = 'add';
-      } else {
-        // estaba cerrado → abrimos → mostramos "−"
-        btn.setAttribute('data-tooltip', 'Volver a la lista');
-        icono.textContent = 'remove';
-      }
+      btn.setAttribute('data-tooltip', 'Volver a la lista');
+      icono.textContent = 'remove';
     }
   }
+  
 }
+
 
 
 
@@ -533,18 +541,24 @@ function mostrarOpciones(event) {
 }
 
 window.addEventListener("DOMContentLoaded", () => {
-  // Mostrar solo la sección hero
   const hero = document.querySelector(".hero");
-  const opciones = document.querySelector(".opciones");
-  const secciones = document.querySelectorAll("#main section");
+  const h3 = hero.querySelector("h3");
+  const h1 = hero.querySelector("h1");
+  const boton = hero.querySelector(".hero-button");
 
-  if (hero) hero.style.display = "flex";
-  if (opciones) opciones.style.display = "none";
+  // Ocultamos los elementos para animarlos desde 0
+  gsap.set([h3, h1, boton], { opacity: 0, y: 50 });
 
+  // Aparece la sección hero primero
+  gsap.fromTo(hero, 
+    { opacity: 0 }, 
+    { opacity: 1, duration: 1, ease: "power2.out" }
+  );
 
-  secciones.forEach(sec => {
-    sec.style.display = "none";
-  });
+  // Animamos los textos uno tras otro con retraso
+  gsap.to(h3, { opacity: 1, y: 0, duration: 1, delay: 0.5, ease: "power2.out" });
+  gsap.to(h1, { opacity: 1, y: 0, duration: 1, delay: 1, ease: "power2.out" });
+  gsap.to(boton, { opacity: 1, y: 0, duration: 1, delay: 1.5, ease: "power2.out" });
 });
 
 async function verDetallesIncidencia(idIncidencia) {
@@ -820,6 +834,20 @@ async function cargarIncidencias() {
   }
 }
 
+function moverResaltador(link) {
+  const resaltador = document.getElementById("resaltador-menu");
+  const linkRect = link.getBoundingClientRect();
+  const navRect = link.closest(".nav-links ul").getBoundingClientRect();
+
+  gsap.to(resaltador, {
+    x: linkRect.left - navRect.left,
+    width: linkRect.width,
+    duration: 0.6,
+    ease: "power2.out"
+  });
+}
+
+
 function toDatetimeLocalString(date) {
   const pad = (n) => n.toString().padStart(2, '0');
   return (
@@ -832,9 +860,6 @@ function toDatetimeLocalString(date) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Muestro la sección de empresas
-  mostrarSeccion("seccionEmpresas");
-  // Lleno todas las tablas/listas ya que el DOM está listo
   cargarEmpresas();
   cargarTrabajadores();
   cargarViviendas();

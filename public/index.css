@@ -103,7 +103,7 @@ input[type="password"] {
 input[type="text"]:focus,
 input[type="password"]:focus {
   outline: none;
-  border-color: #7c70ff;
+  border-color: #d95d29;
 }
 
 .mostrar-contraseña {
@@ -133,7 +133,7 @@ input[type="password"]:focus {
 }
 
 button[type="submit"] {
-  background-color: #7c70ff;
+  background-color: #f37035;
   color: white;
   padding: 14px;
   border: none;
@@ -145,7 +145,7 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-  background-color: #5e56cc;
+  background-color: #d95d29;
 }
 
 .signup-text {

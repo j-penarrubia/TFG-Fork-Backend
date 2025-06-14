@@ -7,12 +7,12 @@
 
 /* Barra de navegación */
 .navbar {
-  background-color: #002f4b;
+  background-color: #fdf6ec;
   color: white;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1em 2em;
+  padding: 0.5em 2em;
   font-family: sans-serif;
   position: fixed;
   top: 0;         
@@ -22,13 +22,38 @@
   box-shadow: 0 2px 8px rgba(0,0,0,0.2); 
 }
 
+#resaltador-menu {
+  position: absolute;
+  height: 4px;                     /* Línea delgada como subrayado */
+  background-color: #F4A261;
+  bottom: 0;                      
+  left: 0;                        
+  width: 0;                      
+  transition: none;              
+  z-index: 5;                     
+  border-radius: 2px;         
+  pointer-events: none;          
+}
+.nav-links {
+  position: relative;
+}
+
 .logo {
-  font-weight: bold;
-  font-size: 1.2em;
+  height: 60px; /* Altura de la barra de navegación menos padding */
+  display: flex;
+  align-items: center;
+}
+
+.logo-imagen {
+  height: 380px; /* Ocupa toda la altura del contenedor .logo */
+  width: auto; /* Mantiene la proporción */
+  max-height: 150px; /* Controla el tamaño máximo */
+  object-fit: contain; /* Asegura que la imagen no se distorsione */
+  transition: all 0.3s ease;
 }
 
 .nav-links a {
-  color: white;
+  color: rgb(255, 255, 255);
   margin-left: 20px;
   text-decoration: none;
 }
@@ -41,17 +66,62 @@
   font-weight: bold;
 }
 
+.nav-links ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 20px;
+  position: relative;
+}
+
+.nav-links ul li {
+  position: relative;
+}
+
+.nav-links ul li a {
+  color: #FFA64D;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px;
+  display: block;
+}
+
+.nav-links ul li .submenu {
+  display: none;
+  position: absolute;
+  background-color: #000000;
+  min-width: 180px;
+  top: 100%;
+  left: 0;
+  z-index: 10;
+  border-radius: 5px;
+}
+
+.nav-links ul li .submenu li a {
+  color: white;
+  padding: 10px;
+  border-bottom: 1px solid #004766;
+}
+
+.nav-links ul li .submenu li a:hover {
+  background-color: #005c87;
+}
+
+.nav-links ul li:hover .submenu {
+  display: block;
+}
 /* Hero section */
 .hero {
-  background-image: url('images/hero.jpg');
+  background-image: url('images/hero2.jpg');
   background-size: cover;
-  background-position: center;
-  min-height: 100vh;
   background-position: center top;
-  margin-top: 60px;
+  height: calc(100vh - 60px);     /* Ocupa todo el alto menos la barra */
+  margin-top: 60px;               /* Para dejar espacio a la navbar fija */
+  overflow: hidden;               /* Evita scroll si algo se sale */
   display: flex;
-  justify-content: center;
-  align-items: center;
+  justify-content: center;       /* Centra el contenido horizontalmente */
+  align-items: center;           /* Centra el contenido verticalmente */
   text-align: center;
   color: white;
 }
@@ -59,14 +129,15 @@
 .hero-content h1 {
   font-size: 3em;
   margin-top: 0.5em;
+  font-family: 'Ubuntu', sans-serif;
 }
 
 .hero-content h3 {
+  font-family: 'Ubuntu', sans-serif;
   font-size: 1.2em;
 }
 
 .hero-button {
-  margin-top: 1em;
   padding: 10px 20px;
   background-color: white;
   color: #002f4b;
@@ -74,7 +145,7 @@
   border: 2px solid #002f4b;
   font-weight: bold;
   transition: 0.3s;
-  margin-top: 100px;
+  margin-top: 120px;
 }
 
 .hero-button:hover {
@@ -111,6 +182,7 @@
 
 .card h2 {
   position: relative;
+  font-family: 'Ubuntu', sans-serif;
   z-index: 1; /* Mantiene el texto por encima de la imagen */
 }
 
@@ -210,54 +282,11 @@
 
 /* Título dentro de la tarjeta */
 .card h2 {
+  font-family: 'Ubuntu', sans-serif;
   position: relative;
   z-index: 1;
 }
 
-.nav-links ul {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  gap: 20px;
-}
-
-.nav-links ul li {
-  position: relative;
-}
-
-.nav-links ul li a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-  padding: 10px;
-  display: block;
-}
-
-.nav-links ul li .submenu {
-  display: none;
-  position: absolute;
-  background-color: #00324d;
-  min-width: 180px;
-  top: 100%;
-  left: 0;
-  z-index: 10;
-  border-radius: 5px;
-}
-
-.nav-links ul li .submenu li a {
-  color: white;
-  padding: 10px;
-  border-bottom: 1px solid #004766;
-}
-
-.nav-links ul li .submenu li a:hover {
-  background-color: #005c87;
-}
-
-.nav-links ul li:hover .submenu {
-  display: block;
-}
 .tabla-container {
   background: transparent !important;
   border-radius: 0 !important;
@@ -265,19 +294,16 @@
 }
 .card__table {
   width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
   border-collapse: collapse;
-  font-family: "Courier New", Courier, monospace;
-  font-size: 0.85rem;
+  font-family: 'Ubuntu', sans-serif;
+  font-size: 1.05rem;
   background-color: white;
-  border-radius: 10%;
-  border: 10px;
-}
-
-.card__table thead th {
-  background-color: #002f4b;
-  color: white;
-  padding: 10px;
-  text-align: left;
+  color: #111;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  overflow: hidden;
 }
 
 .card__table tbody td {
@@ -348,22 +374,28 @@
 }
 
 .card__table thead th {
-  background-color: #004466;
-  color: #ffffff;
-  padding: 12px;
-  text-align: left;
+  background-color: #f37035; /* naranja moderno */
+  color: white;
+  padding: 16px;
+  text-align: center;
+  font-weight: bold;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+}
+.card__table tbody td {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  color: #111;
 }
 
-.card__table tbody td {
-  padding: 10px;
-  border-bottom: 1px solid #ddd;
+.card__table tbody tr:last-child td {
+  border-bottom: none;
 }
 
 .card__table tbody tr:hover {
-  background-color: #f5f5f5; /* Cambia color al pasar el ratón */
+  background-color: #f9f9f9;
 }
+
 
 .card__table tbody td:last-child {
   text-align: center;
@@ -371,29 +403,37 @@
 
 /* Botón de tabla */
 .card__table button {
-  padding: 6px 12px;
-  font-size: 0.85rem;
-  border: none;
-  background-color: #0077aa;
-  color: white;
+  background: white;
+  color: #111;
+  border: 1px solid #111;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: bold;
+  text-transform: uppercase;
   cursor: pointer;
-  border-radius: 4px;
-  transition: background-color 0.3s ease;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
 }
 
 .card__table button:hover {
-  background-color: #005f88;
+  background-color: #f37035;
+  color: white;
+  border-color: #f37035;
 }
+
 
 /* Scroll suave al hacer clic en un enlace con hash */
 html {
   scroll-behavior: smooth;
-  padding-top: 70px;
+   overflow: hidden;
+}
+.con-espacio-navbar {
+  margin-top: 80px;
 }
 .seccion-completa {
-  min-height: 100vh;
-  padding-top: 80px;
+  height: calc(100vh - 60px);
   display: flex;
+  margin-top: 70px;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
@@ -411,11 +451,11 @@ html {
 .boton-agregar {
   width: 50px;
   height: 50px;
-  background-color: #0077aa;
+  background-color: #f37035;
   border: none;
   border-radius: 50%;
   cursor: pointer;
-  position: relative;
+   position: absolute;
   transition: background-color 0.3s ease, transform 0.2s ease;
   display: flex;
   justify-content: center;
@@ -423,7 +463,7 @@ html {
 }
 
 .boton-agregar:hover {
-  background-color: #005f88;
+  background-color: #d95d29;
   transform: scale(1.1);
 }
 
@@ -454,24 +494,29 @@ html {
   opacity: 1;
 }
 .titulo-seccion {
-  font-size: 2.2rem;
-  margin-bottom: 0.5em;
-  color: #002f4b;
-  border-bottom: 3px solid #0077aa;
-  padding-bottom: 0.2em;
+  font-size: 2.8rem;
+  font-family: 'Ubuntu', sans-serif;
+  color: rgb(0, 0, 0);
+  text-transform: uppercase; /* MAYÚSCULAS */
   text-align: center;
+  margin-bottom: 0.5em;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  border-bottom: 3px solid #f37035;
+  padding-bottom: 0.2em;
 }
 
 /* === Estilo general para formularios === */
 form {
-  background-color: rgba(255, 255, 255, 0.95);
-  padding: 2em;
+  background-color: white;
+  padding: 2.5em;
   border-radius: 12px;
-  max-width: 3000px;    /* ancho máximo */
-  width: 100%;         /* ocupa todo hasta el max-width */
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-  font-family: 'Segoe UI', sans-serif;
-  margin: 1em auto 0;  /* separa arriba y centra horizontalmente */
+  max-width: 900px;
+  width: 100%;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: 'Ubuntu', sans-serif;
+  margin: 0em auto;
+  color: #111;
 }
 
 
@@ -497,12 +542,12 @@ form textarea {
 form input:focus,
 form select:focus,
 form textarea:focus {
-  border-color: #0077aa;
+  border-color: #f37035;
   outline: none;
 }
 
 form button[type="submit"] {
-  background-color: #0077aa;
+  background-color: #f37035;
   color: white;
   border: none;
   padding: 12px 24px;
@@ -514,6 +559,6 @@ form button[type="submit"] {
 }
 
 form button[type="submit"]:hover {
-  background-color: #005f88;
+  background-color: #d95d29;
 }
 
