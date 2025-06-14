@@ -103,20 +103,70 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabaja
 
     const labelFecha = document.createElement('label');
     labelFecha.textContent = 'Fecha Visita:';
+    labelFecha.appendChild(document.createElement('br'));
+
+    // Input REAL (datetime-local)
     const inputFecha = document.createElement('input');
     inputFecha.type = 'datetime-local';
     inputFecha.name = 'fecha_visita';
     inputFecha.value = formatearFechaParaInput(incidencia.fecha_visita);
-    labelFecha.appendChild(document.createElement('br'));
     inputFecha.disabled = deshabilitado;
+    inputFecha.style.display = 'none'; // Oculto visualmente
     labelFecha.appendChild(inputFecha);
-    labelFecha.disabled = deshabilitado;
+
+    // Input visual para seleccionar
+    const inputVisual = document.createElement('input');
+    inputVisual.type = 'text';
+    inputVisual.placeholder = 'Selecciona fecha y hora';
+    inputVisual.disabled = deshabilitado;
+    labelFecha.appendChild(inputVisual);
+
+    // Añadir al formulario
     form.appendChild(labelFecha);
     form.appendChild(document.createElement('br'));
 
+    // Cargar Flatpickr
+    const flatpickrLink = document.createElement('link');
+    flatpickrLink.rel = 'stylesheet';
+    flatpickrLink.href = 'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css';
+    document.head.appendChild(flatpickrLink);
+
+    const flatpickrScript = document.createElement('script');
+    flatpickrScript.src = 'https://cdn.jsdelivr.net/npm/flatpickr';
+    flatpickrScript.onload = () => {
+        // Cargar idioma español
+        const flatpickrLocale = document.createElement('script');
+        flatpickrLocale.src = 'https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js';
+        flatpickrLocale.onload = () => {
+            flatpickr(inputVisual, {
+                locale: 'es',
+                enableTime: true,
+                dateFormat: 'Y-m-d\\TH:i',
+                altInput: true,
+                altFormat: 'l, d F Y H:i',
+                time_24hr: true,
+                defaultDate: inputFecha.value,
+                minTime: "09:00",
+                maxTime: "20:00",
+                disable: [
+                    function (date) {
+                        // Sólo lunes a viernes
+                        return (date.getDay() === 0 || date.getDay() === 6);
+                    }
+                ],
+                minuteIncrement: 60,
+                onChange: function (selectedDates, dateStr) {
+                    inputFecha.value = dateStr;
+                }
+            });
+        };
+        document.body.appendChild(flatpickrLocale);
+    };
+    document.body.appendChild(flatpickrScript);
+
     const labelSeguimiento = document.createElement('label');
     labelSeguimiento.textContent = 'Evolución de la incidencia';
-    const seguimiento =document.createElement('textarea');
+    const seguimiento = document.createElement('textarea');
     seguimiento.name = 'seguimiento';
     seguimiento.rows = 3;
     seguimiento.value = '';

@@ -592,11 +592,10 @@ async function verDetallesIncidencia(idIncidencia) {
         <table class="inner-table">
           <thead>
             <tr>
-              <th>Vivienda</th>
-              <th>Asignar Trabajador</th>
-              <th>Asignar Fecha visita</th>
+              <th style = "width: 300px;">Vivienda</th>
+              <th style = "width: 250px;">Asignar Trabajador</th>
+              <th style = "width: 200px;">Asignar Fecha visita</th>
               <th>Descripción</th>
-              <th>¿Solucionada?</th>
             </tr>
           </thead>
           <tbody>
@@ -632,9 +631,6 @@ async function verDetallesIncidencia(idIncidencia) {
               <td>
                 <textarea name="descripcion" rows="2" disabled>${incidencia.descripcion || ''}</textarea>
               </td>
-              <td style="text-align: center;">
-                <input type="checkbox" name="solucionada" ${incidencia.solucionada ? 'checked' : ''}>
-              </td>
             </tr>
             <tr>
               <td colspan="5" style="background-color: white; border-bottom: none;">
@@ -646,7 +642,7 @@ async function verDetallesIncidencia(idIncidencia) {
             </tr>
             ${incidencia.seguimiento && incidencia.seguimiento.length > 0 ? `
           <tr>
-            <td colspan="5" style="font-size: 1.2em; background-color: white; font-weight: bold; padding: 8px; border-top: none;">
+            <td colspan="4" style="font-size: 1.2em; background-color: white; font-weight: bold; padding: 8px; border-top: none;">
               Seguimiento de la incidencia
             </td>
           </tr>
@@ -684,6 +680,59 @@ async function verDetallesIncidencia(idIncidencia) {
     subFila.appendChild(celda);
     fila.parentNode.insertBefore(subFila, fila.nextSibling);
 
+    // Encuentra el input recién insertado
+    const inputFecha = celda.querySelector('input[name="fecha_visita"]');
+
+    // Convertir a input visible tipo text para usar Flatpickr
+    const visualInput = document.createElement('input');
+    visualInput.type = 'text';
+    visualInput.placeholder = 'Selecciona fecha y hora';
+    visualInput.value = inputFecha.value; // copiar valor actual
+
+    // Ocultar el original
+    inputFecha.style.display = 'none';
+
+    // Insertar el nuevo input visual antes del original
+    inputFecha.parentNode.insertBefore(visualInput, inputFecha);
+
+    // Cargar Flatpickr
+    const flatpickrLink = document.createElement('link');
+    flatpickrLink.rel = 'stylesheet';
+    flatpickrLink.href = 'https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css';
+    document.head.appendChild(flatpickrLink);
+
+    const flatpickrScript = document.createElement('script');
+    flatpickrScript.src = 'https://cdn.jsdelivr.net/npm/flatpickr';
+    flatpickrScript.onload = () => {
+      const flatpickrLocale = document.createElement('script');
+      flatpickrLocale.src = 'https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/es.js';
+      flatpickrLocale.onload = () => {
+        flatpickr(visualInput, {
+          locale: 'es',
+          enableTime: true,
+          dateFormat: 'Y-m-d\\TH:i',
+          altInput: true,
+          altFormat: 'd F Y H:i',
+          time_24hr: true,
+          defaultDate: inputFecha.value,
+          minTime: "09:00",
+          maxTime: "20:00",
+          disable: [
+            function (date) {
+              // Sólo lunes a viernes
+              return (date.getDay() === 0 || date.getDay() === 6);
+            }
+          ],
+          minuteIncrement: 60,
+          onChange: function (selectedDates, dateStr) {
+            inputFecha.value = dateStr;
+          }
+        });
+      };
+      document.body.appendChild(flatpickrLocale);
+    };
+    document.body.appendChild(flatpickrScript);
+
   } catch (err) {
     console.error('Error al cargar detalles de incidencia:', err);
   }
@@ -715,8 +764,7 @@ async function guardarIncidencia(e, id) {
     id_vivienda: parseInt(form.id_vivienda.value),
     id_trabajador: parseInt(form.id_trabajador.value),
     fecha_visita: form.fecha_visita.value || null,
-    descripcion: form.descripcion.value || '',
-    solucionada: form.solucionada.checked
+    descripcion: form.descripcion.value || ''
   };
 
   try {
