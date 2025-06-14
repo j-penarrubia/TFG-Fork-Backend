@@ -1,3 +1,5 @@
+let calendar;
+
 async function cargarEmpresas() {
   try {
     const res = await fetch('/api/empresas');
@@ -258,23 +260,23 @@ function mostrarSeccion(id, event = null) {
   if (event) event.preventDefault();
 
   // Ocultamos todas las secciones del #main
- const secciones = document.querySelectorAll("#main section");
-secciones.forEach(seccion => {
-  if (seccion.style.display !== "none") {
-    // Ocultar con animación de salida
-    gsap.to(seccion, {
-      opacity: 0,
-      y: 20,
-      duration: 0.3,
-      ease: "power2.in",
-      onComplete: () => {
-        seccion.style.display = "none";
-      }
-    });
-  } else {
-    seccion.style.display = "none"; // por si acaso
-  }
-});
+  const secciones = document.querySelectorAll("#main section");
+  secciones.forEach(seccion => {
+    if (seccion.style.display !== "none") {
+      // Ocultar con animación de salida
+      gsap.to(seccion, {
+        opacity: 0,
+        y: 20,
+        duration: 0.3,
+        ease: "power2.in",
+        onComplete: () => {
+          seccion.style.display = "none";
+        }
+      });
+    } else {
+      seccion.style.display = "none"; // por si acaso
+    }
+  });
 
   // Ocultamos el panel principal y el hero (pantalla de inicio)
   const hero = document.querySelector(".hero");
@@ -286,12 +288,12 @@ secciones.forEach(seccion => {
   const objetivo = document.getElementById(id);
   if (objetivo) {
     setTimeout(() => {
-  objetivo.style.display = "block";
-  gsap.fromTo(objetivo, 
-    { opacity: 0, y: 30 },
-    { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
-  );
-}, 300); // espera a que termine la animación de salida
+      objetivo.style.display = "block";
+      gsap.fromTo(objetivo,
+        { opacity: 0, y: 30 },
+        { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }
+      );
+    }, 300); // espera a que termine la animación de salida
 
 
     // Si viene de una tarjeta (card), hacemos scroll al título
@@ -307,22 +309,22 @@ secciones.forEach(seccion => {
   }
 
   // Quitamos la clase activa de todos los enlaces del menú
-document.querySelectorAll(".nav-links ul li a").forEach(link => {
-  const onclick = link.getAttribute("onclick");
-  const esBotonDeSeccion = onclick && onclick.includes("mostrarSeccion");
-  const activa = esBotonDeSeccion && onclick.includes(id);
-  link.classList.toggle("active", activa);
-  if (activa) moverResaltador(link);
-});
+  document.querySelectorAll(".nav-links ul li a").forEach(link => {
+    const onclick = link.getAttribute("onclick");
+    const esBotonDeSeccion = onclick && onclick.includes("mostrarSeccion");
+    const activa = esBotonDeSeccion && onclick.includes(id);
+    link.classList.toggle("active", activa);
+    if (activa) moverResaltador(link);
+  });
 
 
 
   // Mostrar solo la parte de listado de la sección
-if (id === 'seccionEmpresas') { mostrarSubseccion('listadoEmpresas'); cargarEmpresas(); }
-if (id === 'seccionTrabajadores') { mostrarSubseccion('listadoTrabajadores'); cargarTrabajadores(); }
-if (id === 'crearVivienda') { mostrarSubseccion('listadoViviendas'); cargarViviendas(); }
-if (id === 'seccionInquilinos') { mostrarSubseccion('listadoInquilinos'); cargarInquilinos(); }
-if (id === 'seccionIncidencias') { cargarIncidencias(); }
+  if (id === 'seccionEmpresas') { mostrarSubseccion('listadoEmpresas'); cargarEmpresas(); }
+  if (id === 'seccionTrabajadores') { mostrarSubseccion('listadoTrabajadores'); cargarTrabajadores(); }
+  if (id === 'crearVivienda') { mostrarSubseccion('listadoViviendas'); cargarViviendas(); }
+  if (id === 'seccionInquilinos') { mostrarSubseccion('listadoInquilinos'); cargarInquilinos(); }
+  if (id === 'seccionIncidencias') { cargarIncidencias(); }
 }
 
 
@@ -362,7 +364,7 @@ function mostrarSubseccion(id) {
       icono.textContent = 'remove';
     }
   }
-  
+
 }
 
 
@@ -550,8 +552,8 @@ window.addEventListener("DOMContentLoaded", () => {
   gsap.set([h3, h1, boton], { opacity: 0, y: 50 });
 
   // Aparece la sección hero primero
-  gsap.fromTo(hero, 
-    { opacity: 0 }, 
+  gsap.fromTo(hero,
+    { opacity: 0 },
     { opacity: 1, duration: 1, ease: "power2.out" }
   );
 
@@ -640,6 +642,7 @@ async function verDetallesIncidencia(idIncidencia) {
                 </select>
               </td>
               <td>
+                <button type="button" id="abrirCalendario">Ver calendario</button>
                 <input type="datetime-local" name="fecha_visita" value="${incidencia.fecha_visita ? toDatetimeLocalString(new Date(incidencia.fecha_visita)) : ''}">
               </td>
               <td>
@@ -747,12 +750,38 @@ async function verDetallesIncidencia(idIncidencia) {
     };
     document.body.appendChild(flatpickrScript);
 
+    document.getElementById('abrirCalendario').addEventListener('click', () => {
+      const modal = document.getElementById('modalCalendario');
+      modal.style.display = 'block';
+
+      if (!modal.dataset.iniciado) {
+        calendar = new FullCalendar.Calendar(document.getElementById('calendario'), {
+          initialView: 'timeGridWeek',
+          locale: 'es',
+          height: 'auto',
+          slotMinTime: "09:00:00",
+          slotMaxTime: "21:00:00",
+          slotDuration: "01:00:00",
+          allDaySlot: false,
+          slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+          hiddenDays: [0, 6],
+
+          events: []
+        });
+
+        calendar.render();
+        modal.dataset.iniciado = true;
+      }
+    });
+
+    document.getElementById('cerrarCalendario').addEventListener('click', () => {
+      document.getElementById('modalCalendario').style.display = 'none';
+    });
+
   } catch (err) {
     console.error('Error al cargar detalles de incidencia:', err);
   }
 }
-
-
 
 async function filtrarPorProfesion() {
   const profesion = document.getElementById('selectOficio').value;
@@ -762,12 +791,50 @@ async function filtrarPorProfesion() {
 
   console.log("lista de trabajadores", listadoTrabajadores)
 
+  const todosLosEventos = [];
+
+  for (const t of listadoTrabajadores) {
+    const resIncidencias = await fetch(`/api/incidencias?id_trabajador=${encodeURIComponent(t.id)}`);
+    const incidencias = await resIncidencias.json();
+
+    const color = colorDesdeTexto(t.nombre + t.apellidos);
+
+    const eventos = incidencias
+      .filter(i => i.fecha_visita)
+      .map(i => ({
+        title: `${t.nombre}`,
+        start: new Date(i.fecha_visita),
+        backgroundColor: color,
+        borderColor: color,
+      }));
+
+    todosLosEventos.push(...eventos);
+  }
+
+  actualizarEventos(todosLosEventos);
+
   document.getElementById('id_trabajador').innerHTML =
 
     `<option value="">--Selecciona un trabajador--</option>
       ${listadoTrabajadores.map(t => `
         <option value="${t.id}">${t.nombre} ${t.apellidos}</option>
       `).join('')}`
+}
+
+function actualizarEventos(eventos) {
+  if (!calendar) return; // Asegúrate de que está definido
+
+  calendar.removeAllEvents();
+  calendar.addEventSource(eventos);
+}
+
+function colorDesdeTexto(texto) {
+  let hash = 0;
+  for (let i = 0; i < texto.length; i++) {
+    hash = texto.charCodeAt(i) + ((hash << 5) - hash);
+  }
+  const color = `hsl(${hash % 360}, 70%, 70%)`; // Color pastel
+  return color;
 }
 
 async function guardarIncidencia(e, id) {

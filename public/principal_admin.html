@@ -6,6 +6,7 @@
   <title>Panel de Administración</title>
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
   <link rel="stylesheet" href="main.css" />
+  <link rel="stylesheet" href="admin.css" />
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;700&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
@@ -15,33 +16,33 @@
 
   <!-- Barra superior -->
   <header class="navbar">
-     <div class="logo">
+    <div class="logo">
       <img src="./images/logo.png" alt="Logotipo Gestiones Tarealba" class="logo-imagen">
     </div>
     <nav class="nav-links">
-    <ul>
+      <ul>
+        <div id="resaltador-menu"></div>
+        <li>
+          <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionEmpresas');">Empresas</a>
+        </li>
+        <li>
+          <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionTrabajadores');">Trabajadores</a>
+        </li>
+        <li>
+          <a href="#" onclick="event.preventDefault(); mostrarSeccion('crearVivienda');">Viviendas</a>
+        </li>
+        <li>
+          <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionInquilinos');">Inquilinos</a>
+        </li>
+        <li>
+          <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionIncidencias');">Incidencias</a>
+        </li>
+        <li>
+          <a class="user-icon">👤 Admin</a>
+        </li>
+      </ul>
       <div id="resaltador-menu"></div>
-      <li>
-        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionEmpresas');">Empresas</a>
-      </li>
-      <li>
-        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionTrabajadores');">Trabajadores</a>
-      </li>
-      <li>
-        <a href="#" onclick="event.preventDefault(); mostrarSeccion('crearVivienda');">Viviendas</a>
-      </li>
-      <li>
-        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionInquilinos');">Inquilinos</a>
-      </li>
-      <li>
-        <a href="#" onclick="event.preventDefault(); mostrarSeccion('seccionIncidencias');">Incidencias</a>
-      </li>
-      <li>
-        <a class="user-icon">👤 Admin</a>
-      </li>
-    </ul>
-    <div id="resaltador-menu"></div>
-  </nav>
+    </nav>
   </header>
 
   <!-- Sección principal con imagen -->
@@ -77,7 +78,7 @@
   <section id="main">
     <div class="inner con-espacio-navbar">
       <!-- Empresas -->
-        <section id="seccionEmpresas" class="seccion-completa" style="display: none;">
+      <section id="seccionEmpresas" class="seccion-completa" style="display: none;">
 
         <h2 class="titulo-seccion">Empresas</h2>
         <button class="boton-agregar" onclick="mostrarSubseccion('formEmpresa')" data-tooltip="Agregar nuevo">
@@ -116,11 +117,18 @@
         </div>
       </section>
 
-
+      <!--INCIDENCIAS-->
       <section id="seccionIncidencias" class="seccion-completa" style="display: none">
         <h2 class="titulo-seccion">Incidencias</h2>
         <div id="listadoIncidencias">
           <div class="tabla-container">
+            <div id="modalCalendario" class="modal">
+              <div class="modal-contenido">
+                <span class="cerrar-modal" id="cerrarCalendario">&times;</span>
+                <div id="calendario"></div>
+              </div>
+            </div>
+
             <table class="card__table" id="tablaIncidencias">
               <thead>
                 <tr>
@@ -288,20 +296,30 @@
         </div>
       </section>
     </div>
-  </section>
 
+  </section>
   <script>
     // Mostrar solo la sección activa
     function mostrarSeccion(id) {
-        document.querySelectorAll('.opciones > div').forEach(sec => {
-            sec.style.display = sec.id === id ? 'block' : 'none';
-        });
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.classList.toggle('active', link.getAttribute('onclick').includes(id));
-        });
+      document.querySelectorAll('.opciones > div').forEach(sec => {
+        sec.style.display = sec.id === id ? 'block' : 'none';
+      });
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.classList.toggle('active', link.getAttribute('onclick').includes(id));
+      });
     }
-    </script>
+  </script>
   <script src="adminScript.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var calendarEl = document.getElementById('calendar');
+      var calendar = new FullCalendar.Calendar(calendarEl, {
+        initialView: 'dayGridMonth'
+      });
+      calendar.render();
+    });
+  </script>
 </body>
 
 </html>
