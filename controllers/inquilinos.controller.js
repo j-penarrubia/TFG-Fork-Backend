@@ -31,7 +31,8 @@ exports.crearInquilino = async (req, res) => {
         apellidos: req.body.apellidos,
         fecha_nacimiento: req.body.fecha_nacimiento,
         dni: req.body.dni,
-        vivienda_id: req.body.vivienda_id // <- añadir esto si has añadido ese campo
+        vivienda_id: req.body.vivienda_id,
+        telefono: req.body.telefono
     }, { transaction: t });
 
     await t.commit();

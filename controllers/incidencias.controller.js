@@ -2,6 +2,7 @@ const db = require('../models');
 const incidencia = db.incidencias;
 const vivienda = db.viviendas;
 const trabajador = db.trabajadores;
+const inquilino = db.inquilinos;
 
 exports.crearIncidencia = async (req, res) => {
   try {
@@ -46,7 +47,13 @@ exports.getIncidencias = async (req, res) => {
         include: [
           {
             model: vivienda,
-            as: 'vivienda'
+            as: 'vivienda',
+            include: [
+              {
+                model: inquilino,
+                as: 'inquilino'
+              }
+            ]
           }
         ],
         order: [['fecha_visita', 'ASC']]

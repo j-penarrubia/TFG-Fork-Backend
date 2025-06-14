@@ -19,7 +19,6 @@ exports.getViviendas = async (req, res) => {
     const disponible = req.query.disponible;
 
     if (disponible === 'true') {
-      // Cargar todas las viviendas con sus inquilinos asociados
       const todas = await db.viviendas.findAll({
         include: [{
           model: db.inquilinos,

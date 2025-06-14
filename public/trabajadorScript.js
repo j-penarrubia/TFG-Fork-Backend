@@ -1,5 +1,5 @@
 document.addEventListener("DOMContentLoaded", function () {
-    mostrarSeccion('seccionIncidencias');
+    mostrarSeccion('incidenciasSection');
     const id_trabajador = getCookie('id_usuario');
 
     let formularioAbierto = null;
@@ -9,56 +9,39 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(data => {
             incidenciasGlobal = data;
 
-            const lista = document.getElementById('listaIncidencias');
-            const resueltas = document.getElementById('incidenciasResueltas');
-            lista.innerHTML = '';
-            resueltas.innerHTML = '';
+            const tabla = document.getElementById('tablaIncidencias');
+            const tbody = tabla.querySelector('tbody');
 
-            data.forEach(v => {
-                const li = document.createElement('li');
-                li.style.cursor = 'pointer';
+            data.forEach(i => {
+                const tr = document.createElement('tr');
 
-                li.addEventListener('mouseenter', () => {
-                    li.style.textDecoration = 'underline';
-                    li.style.backgroundColor = '#f0f0f0';
-                });
+                const td1 = document.createElement('td');
+                td1.innerHTML = `${i.vivienda.direccion}, Esc. ${i.vivienda.escalera} Piso: ${i.vivienda.piso} ${i.vivienda.letra}`;
+                tr.appendChild(td1)
 
-                li.addEventListener('mouseleave', () => {
-                    li.style.textDecoration = 'none';
-                    li.style.backgroundColor = 'transparent';
-                });
+                const td2 = document.createElement('td');
+                td2.innerHTML = `${i.vivienda.inquilino.nombre} ${i.vivienda.inquilino.apellidos} (${i.vivienda.inquilino.telefono})`
+                tr.appendChild(td2);
 
-                li.dataset.id = v.id;
-
-                const fecha = new Date(v.fecha_visita);
+                const fecha = new Date(i.fecha_visita);
                 const opcionesFecha = { day: 'numeric', month: 'long', year: 'numeric' };
                 const fechaStr = fecha.toLocaleDateString('es-ES', opcionesFecha);
                 const horaStr = fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
                 const fechaFormateada = `${fechaStr} ${horaStr}`;
 
-                li.innerHTML = `${v.vivienda.direccion}; Escalera: ${v.vivienda.escalera} Piso: ${v.vivienda.piso} ${v.vivienda.letra} <b>Fecha visita:</b> ${fechaFormateada}`;
+                const td3 = document.createElement('td');
+                td3.innerHTML = `${fechaFormateada}`
+                tr.appendChild(td3);
 
-                li.addEventListener('click', () => {
-                    if (formularioAbierto && formularioAbierto.parentElement === li) {
-                        formularioAbierto.remove();
-                        formularioAbierto = null;
-                        return;
-                    }
+                const td4 = document.createElement('td');
+                td4.innerHTML = `${i.solucionada ? 'Sí' : 'No'}`
+                tr.appendChild(td4);
 
-                    if (formularioAbierto) {
-                        formularioAbierto.remove();
-                        formularioAbierto = null;
-                    }
+                const td5 = document.createElement('td');
+                td5.innerHTML = 'Aquí le calzo el botón si todo va bien'
+                tr.appendChild(td5);
 
-                    const form = crearFormularioIncidencia(v, v.solucionada === true, id_trabajador);
-                    li.appendChild(form);
-                    formularioAbierto = form;
-                });
-                if (v.solucionada != true) {
-                    lista.appendChild(li);
-                } else {
-                    resueltas.appendChild(li);
-                }
+                tbody.appendChild(tr);
             });
 
         })

@@ -38,6 +38,10 @@ module.exports = (sequelize, DataTypes) => {
       type: DataTypes.STRING,
       allowNull: false,
       unique: true
+    },
+    telefono: {
+      type: DataTypes.BIGINT,
+      allowNull: false
     }
   }, {
     tableName: 'inquilinos',

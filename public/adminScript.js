@@ -200,6 +200,7 @@ document.getElementById('formInquilinoForm').addEventListener('submit', async (e
     apellidos: document.getElementById('apellidosInquilino').value,
     fecha_nacimiento: document.getElementById('fecha_nacimiento').value,
     dni: document.getElementById('dni').value,
+    telefono: document.getElementById('telefono').value,
     vivienda_id: viviendaId
   };
 
