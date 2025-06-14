@@ -105,15 +105,25 @@
 
 
         <div id="formEmpresa" style="display: none">
-          <form id="formEmpresaForm">
-             <h3 class="titulo-formulario">Crear Empresa</h3>
-            <label for="nombre">Nombre:</label><br />
-            <input type="text" id="nombre" name="nombre" required /><br /><br />
-            <label for="cif">CIF:</label><br />
-            <input type="text" id="cif" name="cif" required /><br /><br />
-            <label for="sector">Sector:</label><br />
-            <input type="text" id="sector" name="sector" /><br /><br />
-            <button type="submit">Crear Empresa</button>
+          <form id="formEmpresaForm" class="formulario-modernizado">
+            <h3 class="titulo-formulario-modernizado">Crear Empresa</h3>
+
+            <div class="inputBox">
+              <input type="text" id="nombre" name="nombre" required />
+              <span>Nombre</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="text" id="cif" name="cif" required />
+              <span>CIF</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="text" id="sector" name="sector" />
+              <span>Sector</span>
+            </div>
+
+            <button type="submit" class="boton-modernizado">Crear Empresa</button>
           </form>
         </div>
       </section>
@@ -172,35 +182,55 @@
         </div>
 
         <div id="formTrabajador" style="display: none">
-          <form id="formTrabajadorForm">
-            <h3 class="titulo-formulario">Crear Trabajador</h3>
-            <label for="nombreUsuario">Nombre de usuario:</label>
-            <input type="text" id="nombreUsuario" name="nombre_usuario" required><br><br>
-            <label for="passwordUsuario">Contraseña:</label>
-            <input type="password" id="passwordUsuario" name="contraseña" required><br><br>
-            <label for="nombreTrabajador">Nombre:</label><br>
-            <input type="text" id="nombreTrabajador" name="nombre" required><br><br>
-            <label for="apellidosTrabajador">Apellidos:</label><br>
-            <input type="text" id="apellidosTrabajador" name="apellidos" required><br><br>
-            <label for="profesionTrabajador">Profesión:</label><br>
-            <select id="profesionTrabajador" name="profesion" required>
-              <option value="">-- Selecciona una profesión --</option>
-              <option value="carpintero">Carpintero</option>
-              <option value="electricista">Electricista</option>
-              <option value="fontanero">Fontanero</option>
-              <option value="cerrajero">Cerrajero</option>
-              <option value="pintor">Pintor</option>
-              <option value="cristalero">Cristalero</option>
-              <option value="servicio técnico">Servicio Técnico</option>
-              <option value="transportista">Transportista</option>
-            </select><br><br>
-            <label for="empresaTrabajador">Empresa:</label><br>
-            <select id="empresaTrabajador" name="id_empresa" required>
-              <option value="">-- Selecciona una empresa --</option>
-            </select><br><br>
-            <button type="submit">Crear Trabajador</button>
+          <form id="formTrabajadorForm" class="formulario-modernizado">
+            <h3 class="titulo-formulario-modernizado">Crear Trabajador</h3>
+
+            <div class="inputBox">
+              <input type="text" id="nombreUsuario" name="nombre_usuario" required />
+              <span>Nombre de usuario</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="password" id="passwordUsuario" name="contraseña" required />
+              <span>Contraseña</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="text" id="nombreTrabajador" name="nombre" required />
+              <span>Nombre</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="text" id="apellidosTrabajador" name="apellidos" required />
+              <span>Apellidos</span>
+            </div>
+
+            <div class="inputBox">
+              <select id="profesionTrabajador" name="profesion" required>
+                <option value="">-- Selecciona una profesión --</option>
+                <option value="carpintero">Carpintero</option>
+                <option value="electricista">Electricista</option>
+                <option value="fontanero">Fontanero</option>
+                <option value="cerrajero">Cerrajero</option>
+                <option value="pintor">Pintor</option>
+                <option value="cristalero">Cristalero</option>
+                <option value="servicio técnico">Servicio Técnico</option>
+                <option value="transportista">Transportista</option>
+              </select>
+              <span>Profesión</span>
+            </div>
+
+            <div class="inputBox">
+              <select id="empresaTrabajador" name="id_empresa" required>
+                <option value="">-- Selecciona una empresa --</option>
+              </select>
+              <span>Empresa</span>
+            </div>
+
+            <button type="submit" class="boton-modernizado">Crear Trabajador</button>
           </form>
         </div>
+
       </section>
 
       <!-- Viviendas -->
@@ -230,80 +260,125 @@
         </div>
 
         <div id="formVivienda" style="display: none">
-          <form id="formViviendaForm">
-            <h3 class="titulo-formulario">Crear Vivienda</h3>
-            <label for="direccion">Dirección:</label>
-            <input type="text" name="direccion" id="direccion"><br><br>
-            <label for="escalera">Escalera:</label>
-            <input type="text" name="escalera" id="escalera"><br><br>
-            <label for="piso">Piso:</label>
-            <input type="number" name="piso" id="piso"><br><br>
-            <label for="letra">Letra:</label>
-            <input type="text" name="letra" id="letra"><br><br>
-            <label for="habitaciones">Habitaciones:</label>
-            <input type="number" name="habitaciones" id="habitaciones"><br><br>
-            <label for="metros_cuadrados">Metros Cuadrados:</label>
-            <input type="number" name="metros_cuadrados" id="metros_cuadrados"><br><br>
-            <label for="observaciones">Observaciones:</label><br>
-            <textarea name="observaciones" id="observaciones" rows="4" cols="50"></textarea><br><br>
-            <button type="submit">Crear Vivienda</button>
+          <form id="formViviendaForm" class="formulario-modernizado">
+            <h3 class="titulo-formulario-modernizado">Crear Vivienda</h3>
+
+            <div class="inputBox">
+              <input type="text" name="direccion" id="direccion" />
+              <span>Dirección</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="text" name="escalera" id="escalera" />
+              <span>Escalera</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="number" name="piso" id="piso" />
+              <span>Piso</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="text" name="letra" id="letra" />
+              <span>Letra</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="number" name="habitaciones" id="habitaciones" />
+              <span>Habitaciones</span>
+            </div>
+
+            <div class="inputBox">
+              <input type="number" name="metros_cuadrados" id="metros_cuadrados" />
+              <span>Metros Cuadrados</span>
+            </div>
+
+            <div class="inputBox">
+              <textarea name="observaciones" id="observaciones" rows="4" cols="50"></textarea>
+              <span>Observaciones</span>
+            </div>
+
+            <button type="submit" class="boton-modernizado">Crear Vivienda</button>
           </form>
         </div>
-      </section>
 
-      <!-- Inquilinos -->
-      <section id="seccionInquilinos" class="seccion-completa" style="display: none">
-        <h2 class="titulo-seccion">Inquilinos</h2>
-        <button class="boton-agregar" onclick="mostrarSubseccion('formInquilino')" data-tooltip="Agregar nuevo">
-          <span class="material-symbols-outlined">add</span>
-        </button>
-        <div id="listadoInquilinos">
-          <!-- Tabla de inquilinos -->
-          <div class="tabla-container">
-            <table class="card__table" id="tablaInquilinos">
-              <thead>
-                <tr>
-                  <th>Nombre</th>
-                  <th>Apellidos</th>
-                  <th>Fecha Nac.</th>
-                  <th>DNI</th>
-                  <th>Vivienda</th>
-                  <th>Acciones</th>
-                </tr>
-              </thead>
-              <tbody></tbody>
-            </table>
+        </section>
+
+        <!-- Inquilinos -->
+        <section id="seccionInquilinos" class="seccion-completa" style="display: none">
+          <h2 class="titulo-seccion">Inquilinos</h2>
+          <button class="boton-agregar" onclick="mostrarSubseccion('formInquilino')" data-tooltip="Agregar nuevo">
+            <span class="material-symbols-outlined">add</span>
+          </button>
+          <div id="listadoInquilinos">
+            <!-- Tabla de inquilinos -->
+            <div class="tabla-container">
+              <table class="card__table" id="tablaInquilinos">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>Fecha Nac.</th>
+                    <th>DNI</th>
+                    <th>Vivienda</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
           </div>
-        </div>
 
-        <div id="formInquilino" style="display: none">
-          <form id="formInquilinoForm">
-            <h3 class="titulo-formulario">Crear Inquilino</h3>
-            <label for="nombreUsuarioInquilino">Nombre de usuario:</label>
-            <input type="text" id="nombreUsuarioInquilino" name="nombre_usuario" required><br><br>
-            <label for="passwordUsuarioInquilino">Contraseña:</label>
-            <input type="password" id="passwordUsuarioInquilino" name="contraseña" required>
-            <label for="nombreInquilino">Nombre:</label><br>
-            <input type="text" id="nombreInquilino" name="nombre" required><br><br>
-            <label for="apellidosInquilino">Apellidos:</label><br>
-            <input type="text" id="apellidosInquilino" name="apellidos" required><br><br>
-            <label for="fecha_nacimiento">Fecha de nacimiento:</label><br>
-            <input type="date" id="fecha_nacimiento" name="fecha_nacimiento"><br><br>
-            
-            <label for="telefono">Teléfono:</label><br>
-            <input type="number" id="telefono" name="telefono"><br><br>
+       <div id="formInquilino" style="display: none">
+  <form id="formInquilinoForm" class="formulario-modernizado">
+    <h3 class="titulo-formulario-modernizado">Crear Inquilino</h3>
 
-            <label for="dni">DNI:</label><br>
-            <input type="text" id="dni" name="dni" required><br><br>
-            <label for="viviendaInquilino">Vivienda (opcional):</label><br>
-            <select id="viviendaInquilino" name="vivienda_id">
-              <option value="">-- Selecciona una vivienda disponible --</option>
-            </select><br><br>
-            <button type="submit">Crear Inquilino</button>
-          </form>
-        </div>
-      </section>
+    <div class="inputBox">
+      <input type="text" id="nombreUsuarioInquilino" name="nombre_usuario" required />
+      <span>Nombre de usuario</span>
     </div>
+
+    <div class="inputBox">
+      <input type="password" id="passwordUsuarioInquilino" name="contraseña" required />
+      <span>Contraseña</span>
+    </div>
+
+    <div class="inputBox">
+      <input type="text" id="nombreInquilino" name="nombre" required />
+      <span>Nombre</span>
+    </div>
+
+    <div class="inputBox">
+      <input type="text" id="apellidosInquilino" name="apellidos" required />
+      <span>Apellidos</span>
+    </div>
+
+    <div class="inputBox">
+      <input type="date" id="fecha_nacimiento" name="fecha_nacimiento" />
+      <span>Fecha de nacimiento</span>
+    </div>
+
+    <div class="inputBox">
+      <input type="number" id="telefono" name="telefono" />
+      <span>Teléfono</span>
+    </div>
+
+    <div class="inputBox">
+      <input type="text" id="dni" name="dni" required />
+      <span>DNI</span>
+    </div>
+
+    <div class="inputBox">
+      <select id="viviendaInquilino" name="vivienda_id">
+        <option value="">-- Selecciona una vivienda disponible --</option>
+      </select>
+      <span>Vivienda</span>
+    </div>
+
+    <button type="submit" class="boton-modernizado">Crear Inquilino</button>
+  </form>
+</div>
+
 
   </section>
   <script>

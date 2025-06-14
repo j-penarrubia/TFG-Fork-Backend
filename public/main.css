@@ -602,3 +602,102 @@ form button[type="submit"]:hover {
   background-color: #d95d29;
 }
 
+/* Formulario  */
+
+/* Formulario  */
+
+.formulario-modernizado {
+  background: #f1f1f1;
+  padding: 2em;
+  border-radius: 12px;
+  max-width: 900px;
+  width: 100%;
+  margin: 1em auto;
+  box-shadow: 16px 16px 32px #d8d8d8, -16px -16px 32px #ffffff;
+  font-family: 'Ubuntu', sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.titulo-formulario-modernizado {
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: bold;
+  font-size: 1.8rem;
+  margin-bottom: 1em;
+}
+
+.inputBox {
+  position: relative;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 2em;
+}
+
+.inputBox input,
+.inputBox select,
+.inputBox textarea {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  outline: none;
+  font-size: 1rem;
+  background: transparent;
+  border-left: 2px solid #f37035;
+  border-bottom: 2px solid #f37035;
+  border-bottom-left-radius: 8px;
+  transition: 0.4s;
+}
+
+/* Aquí modificamos: en lugar de `:valid` usamos la clase `.con-dato` */
+.inputBox input:focus ~ span,
+.inputBox input.con-dato ~ span,
+.inputBox select:focus ~ span,
+.inputBox select.con-dato ~ span,
+.inputBox textarea:focus ~ span,
+.inputBox textarea.con-dato ~ span {
+  top: -12px;
+  left: 5px;
+  font-size: 0.75rem;
+  background: #f37035;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.inputBox span {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 0 5px;
+  font-size: 0.85rem;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  pointer-events: none;
+  transition: 0.4s ease all;
+  background-color: #f1f1f1;
+}
+
+.boton-modernizado {
+  white-space: nowrap;  
+  padding: 10px 20px; 
+  height: 45px;
+  width: auto;
+  border-radius: 5px;
+  border: 2px solid #f37035;
+  background-color: transparent;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  transition: 0.3s;
+  min-width: 150px;
+}
+
+.boton-modernizado:hover {
+  background-color: #d95d29;
+  color: white;
+}

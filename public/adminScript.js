@@ -1,6 +1,7 @@
 let calendar;
 
 async function cargarEmpresas() {
+  resetCamposFormulario('formEmpresaForm');
   try {
     const res = await fetch('/api/empresas');
     const empresas = await res.json();
@@ -56,6 +57,8 @@ document.getElementById('formEmpresaForm')
         body: JSON.stringify(data)
       });
       e.target.reset();
+      inicializarEstiloInputsFlotantes(); 
+      comprobarCamposFlotantes();  
       cargarEmpresas();
       alert('Empresa creada correctamente');
     } catch (err) {
@@ -127,6 +130,7 @@ document.getElementById('formTrabajadorForm').addEventListener('submit', async (
     console.log('Trabajador creado:', data);
     alert('Trabajador creado correctamente');
     document.getElementById('formTrabajadorForm').reset();
+    comprobarCamposFlotantes();
     cargarTrabajadores();
   } catch (error) {
     console.error('Error al crear trabajador:', error);
@@ -176,6 +180,7 @@ document.getElementById('formViviendaForm').addEventListener('submit', async (e)
       body: JSON.stringify(data)
     });
     e.target.reset();
+    comprobarCamposFlotantes();
     cargarViviendas();
     alert('Vivienda creada correctamente');
   } catch (error) {
@@ -217,6 +222,7 @@ document.getElementById('formInquilinoForm').addEventListener('submit', async (e
     console.log('Inquilino creado:', data);
     alert('Inquilino creado correctamente');
     document.getElementById('formInquilinoForm').reset();
+    comprobarCamposFlotantes()
     cargarInquilinos();
   } catch (error) {
     console.error('Error al crear inquilino:', error);
@@ -650,9 +656,11 @@ async function verDetallesIncidencia(idIncidencia) {
             </tr>
             ${incidencia.seguimiento && incidencia.seguimiento.length > 0 ? `
           <tr>
-            <td colspan="4" style="font-size: 1.2em; background-color: white; font-weight: bold; padding: 8px; border-top: none;">
+           <td colspan="5" style="background-color: white; border-bottom: none;">
+            <h3 style="font-size: 1.2em; font-weight: bold; padding: 8px; margin: 0;">
               Seguimiento de la incidencia
-            </td>
+            </h3>
+          </td>
           </tr>
           <thead>
             <tr>
@@ -900,7 +908,15 @@ function moverResaltador(link) {
     ease: "power2.out"
   });
 }
-
+function comprobarCamposFlotantes() {
+  document.querySelectorAll('.inputBox input, .inputBox select, .inputBox textarea').forEach(campo => {
+    if (campo.value.trim() !== "") {
+      campo.classList.add("con-dato");
+    } else {
+      campo.classList.remove("con-dato");
+    }
+  });
+}
 
 function toDatetimeLocalString(date) {
   const pad = (n) => n.toString().padStart(2, '0');
@@ -912,6 +928,50 @@ function toDatetimeLocalString(date) {
     ':' + pad(date.getMinutes())
   );
 }
+// Activar flotación de etiquetas si hay texto o selección
+function inicializarEstiloInputsFlotantes() {
+  const campos = document.querySelectorAll('.inputBox input, .inputBox select, .inputBox textarea');
+
+  campos.forEach(campo => {
+    const actualizarClase = () => {
+      if (campo.value.trim() !== '') {
+        campo.classList.add('con-dato');
+      } else {
+        campo.classList.remove('con-dato');
+      }
+    };
+
+    // Comprobar al cargar
+    actualizarClase();
+
+    // Comprobar al escribir o cambiar
+    campo.addEventListener('input', actualizarClase);
+    campo.addEventListener('change', actualizarClase);
+  });
+}
+function comprobarCamposFlotantes() {
+  document.querySelectorAll('.inputBox input, .inputBox select, .inputBox textarea').forEach(campo => {
+    if (campo.value.trim() !== "") {
+      campo.classList.add("con-dato");
+    } else {
+      campo.classList.remove("con-dato");
+    }
+  });
+}
+
+function resetCamposFormulario(idFormulario) {
+  const formulario = document.getElementById(idFormulario);
+  if (!formulario) return;
+
+  // Recorre todos los inputs, textareas y selects
+  formulario.querySelectorAll('input, textarea, select').forEach(campo => {
+    campo.value = ''; // Vacía el valor
+    campo.classList.remove('con-dato'); // Borra clase flotante
+  });
+
+  // Si tienes estilos flotantes, actualízalos también
+  comprobarCamposFlotantes();
+}
 
 document.addEventListener("DOMContentLoaded", () => {
   cargarEmpresas();
@@ -920,4 +980,5 @@ document.addEventListener("DOMContentLoaded", () => {
   cargarInquilinos();
   cargarIncidencias();
   cargarViviendasDisponibles();
+  inicializarEstiloInputsFlotantes();
 });
