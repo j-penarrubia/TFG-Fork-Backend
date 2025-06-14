@@ -632,8 +632,8 @@ async function verDetallesIncidencia(idIncidencia) {
                 </select>
               </td>
               <td>
-                <button type="button" id="abrirCalendario">Ver calendario</button>
                 <input type="datetime-local" name="fecha_visita" value="${incidencia.fecha_visita ? toDatetimeLocalString(new Date(incidencia.fecha_visita)) : ''}">
+                 <button type="button" id="abrirCalendario">Ver calendario</button>
               </td>
               <td>
                 <textarea name="descripcion" rows="2" disabled colspan="2">${incidencia.descripcion || ''}</textarea>

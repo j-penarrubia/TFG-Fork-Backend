@@ -343,21 +343,41 @@
 /* Tabla interna */
 .inner-table {
   width: 100%;
+  max-width: 1200px;
+  margin: 1em auto;
   border-collapse: collapse;
-  font-size: 0.85rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 0.9rem;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
-.inner-table th,
-.inner-table td {
-  border: 1px solid #ccc;
-  padding: 6px;
-  text-align: left;
-}
-
-.inner-table thead {
-  background-color: #005c87;
+.inner-table thead th {
+  background-color: #f37035;
   color: white;
+  padding: 16px;
+  text-align: center;
+  font-weight: bold;
+  text-transform: uppercase;
 }
+
+.inner-table tbody td {
+  padding: 16px;
+  text-align: center;
+  border-bottom: 1px solid #eee;
+  color: #111;
+}
+
+.inner-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.inner-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
 
 
 
@@ -444,6 +464,26 @@ html {
    justify-content: center; 
   align-items: center;    
 }
+
+.seccion-completa form {
+  max-width: 900px;
+  width: 100%;
+  margin: 0.2em auto;
+  padding: 2.em;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  font-family: 'Ubuntu', sans-serif;
+  color: #111;
+}
+.subrow form {
+  max-width: none;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+  margin: 0;
+}
 .scroll-ajustado {
   scroll-margin-top: 80px;
 }
@@ -509,9 +549,9 @@ html {
 /* === Estilo general para formularios === */
 form {
   background-color: white;
-  padding: 2.5em;
+  padding: 0em;
   border-radius: 12px;
-  max-width: 1000px;
+  max-width: 1100px;
   width: 100%;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
   font-family: 'Ubuntu', sans-serif;
