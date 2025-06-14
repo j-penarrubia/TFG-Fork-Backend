@@ -608,7 +608,6 @@ async function verDetallesIncidencia(idIncidencia) {
         <table class="inner-table">
           <thead>
             <tr>
-              <th style = "width: 300px;">Vivienda</th>
               <th style = "width: 250px;">Asignar Trabajador</th>
               <th style = "width: 200px;">Asignar Fecha visita</th>
               <th>Descripción</th>
@@ -617,17 +616,8 @@ async function verDetallesIncidencia(idIncidencia) {
           <tbody>
             <tr>
               <td>
-                <input type="text" 
-                  name="id_vivienda" 
-                  value="${(() => {
-        const v = viviendas.find(v => v.id === incidencia.id_vivienda);
-        return v ? `${v.direccion}, Esc. ${v.escalera}, ${v.piso}º${v.letra}` : '';
-      })()}" 
-                  disabled>
-              </td>
-              <td>
                 <select id="selectOficio" onchange="filtrarPorProfesion()">
-                  <option value="">-- Selecciona una profesión --</option>
+                  <option value="">-- Profesión --</option>
                   <option value="carpintero">Carpintero</option>
                   <option value="electricista">Electricista</option>
                   <option value="fontanero">Fontanero</option>
@@ -646,7 +636,7 @@ async function verDetallesIncidencia(idIncidencia) {
                 <input type="datetime-local" name="fecha_visita" value="${incidencia.fecha_visita ? toDatetimeLocalString(new Date(incidencia.fecha_visita)) : ''}">
               </td>
               <td>
-                <textarea name="descripcion" rows="2" disabled>${incidencia.descripcion || ''}</textarea>
+                <textarea name="descripcion" rows="2" disabled colspan="2">${incidencia.descripcion || ''}</textarea>
               </td>
             </tr>
             <tr>
@@ -667,7 +657,6 @@ async function verDetallesIncidencia(idIncidencia) {
             <tr>
               <th>Fecha</th>
               <th>Trabajador</th>
-              <th>Profesión</th>
               <th colspan="2">Mensaje</th>
             </tr>
           </thead>
@@ -677,10 +666,7 @@ async function verDetallesIncidencia(idIncidencia) {
                 <strong>${new Date(s.fecha).toLocaleString()}</strong>
               </td>
               <td>
-                ${obtenerNombreTrabajador(s.trabajador)}
-              </td>
-              <td>
-                ${obtenerProfesionTrabajador(s.trabajador)}
+                ${obtenerNombreTrabajador(s.trabajador)} (${obtenerProfesionTrabajador(s.trabajador)})
               </td>
               <td colspan="2">
                 ${s.mensaje}
@@ -815,7 +801,7 @@ async function filtrarPorProfesion() {
 
   document.getElementById('id_trabajador').innerHTML =
 
-    `<option value="">--Selecciona un trabajador--</option>
+    `<option value="">--Trabajador--</option>
       ${listadoTrabajadores.map(t => `
         <option value="${t.id}">${t.nombre} ${t.apellidos}</option>
       `).join('')}`
