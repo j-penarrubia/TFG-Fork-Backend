@@ -886,6 +886,7 @@ async function cargarIncidencias() {
       tr.innerHTML = `
         <td>${vivienda.direccion} ${vivienda.escalera ? `, Esc. ${vivienda.escalera}` : ''}, ${vivienda.piso ? `${vivienda.piso}º` : ''}${vivienda.letra ? vivienda.letra : ''}</td>
         <td>${trabajador ? `${trabajador.nombre} ${trabajador.apellidos}` : 'Sin trabajador'}</td>
+        <td>${i.fecha_visita ? formatearFechaLegible(new Date(i.fecha_visita)) : 'Sin asignar'}</td>
         <td>${i.solucionada ? 'Sí' : 'No'}</td>
         <td><button onclick="verDetallesIncidencia(${i.id})">Ver detalles</button></td>
       `;
@@ -927,6 +928,20 @@ function toDatetimeLocalString(date) {
     'T' + pad(date.getHours()) +
     ':' + pad(date.getMinutes())
   );
+}
+
+function formatearFechaLegible(fechaISO) {
+  const fecha = new Date(fechaISO);
+
+  const opcionesFecha = { day: 'numeric', month: 'long' };
+  const fechaStr = fecha.toLocaleDateString('es-ES', opcionesFecha);
+  const horaStr = fecha.toLocaleTimeString('es-ES', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: false
+  });
+
+  return `${fechaStr} a las ${horaStr}`;
 }
 // Activar flotación de etiquetas si hay texto o selección
 function inicializarEstiloInputsFlotantes() {
