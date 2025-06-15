@@ -57,8 +57,8 @@ document.getElementById('formEmpresaForm')
         body: JSON.stringify(data)
       });
       e.target.reset();
-      inicializarEstiloInputsFlotantes(); 
-      comprobarCamposFlotantes();  
+      inicializarEstiloInputsFlotantes();
+      comprobarCamposFlotantes();
       cargarEmpresas();
       alert('Empresa creada correctamente');
     } catch (err) {
@@ -645,6 +645,7 @@ async function verDetallesIncidencia(idIncidencia) {
               <td>
                 <textarea name="descripcion" rows="2" disabled colspan="2">${incidencia.descripcion || ''}</textarea>
               </td>
+              <input type="hidden" name="id_vivienda" value=${incidencia.id_vivienda}>
             </tr>
             <tr>
               <td colspan="5" style="background-color: white; border-bottom: none;">
@@ -884,7 +885,7 @@ async function cargarIncidencias() {
       const tr = document.createElement('tr');
       tr.setAttribute('data-id-incidencia', i.id);
       tr.innerHTML = `
-        <td>${vivienda.direccion} ${vivienda.escalera ? `, Esc. ${vivienda.escalera}` : ''}, ${vivienda.piso ? `${vivienda.piso}º`: ''}${vivienda.letra ? vivienda.letra : ''}</td>
+        <td>${vivienda.direccion} ${vivienda.escalera ? `, Esc. ${vivienda.escalera}` : ''}, ${vivienda.piso ? `${vivienda.piso}º` : ''}${vivienda.letra ? vivienda.letra : ''}</td>
         <td>${trabajador ? `${trabajador.nombre} ${trabajador.apellidos}` : 'Sin trabajador'}</td>
         <td>${i.solucionada ? 'Sí' : 'No'}</td>
         <td><button onclick="verDetallesIncidencia(${i.id})">Ver detalles</button></td>
