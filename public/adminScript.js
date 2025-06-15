@@ -1,4 +1,5 @@
 let calendar;
+const navbar = document.querySelector('.navbar');
 
 async function cargarEmpresas() {
   resetCamposFormulario('formEmpresaForm');
@@ -72,6 +73,7 @@ document.getElementById('formEmpresaForm')
 
 // Mostrar sección trabajadores
 function mostrarSeccionTrabajadores() {
+  navbar.style.display = 'flex';
   document.getElementById('seccionEmpresas').style.display = 'none';
   document.getElementById('seccionTrabajadores').style.display = 'block';
   cargarTrabajadores();
@@ -264,8 +266,10 @@ async function cargarInquilinos() {
 }
 
 function mostrarSeccion(id, event = null) {
+   navbar.style.display = 'flex';
   if (event) event.preventDefault();
-
+  navbar.style.display = 'flex';
+  if (event) event.preventDefault();
   // Ocultamos todas las secciones del #main
   const secciones = document.querySelectorAll("#main section");
   secciones.forEach(seccion => {
@@ -536,24 +540,64 @@ async function mostrarSelectorVivienda(idInquilino) {
     alert('Error al obtener viviendas disponibles');
   }
 }
+// Archivo: adminScript.js
+
+/**
+ * Función para ocultar el hero y mostrar el panel de opciones con animaciones GSAP
+ */
 function mostrarOpciones(event) {
+  // 1. Prevenir comportamiento por defecto del enlace
   if (event) event.preventDefault();
 
+  // 2. Obtener referencias
   const opciones = document.getElementById("panel");
-  const hero = document.querySelector(".hero");
+  const heroSection = document.querySelector(".hero");
 
-  if (opciones) opciones.style.display = "flex";  // Mostrar tarjetas
-  if (hero) hero.style.display = "none";           // Ocultar la sección de bienvenida
+  // 3. Crear timeline con duración y easing por defecto
+  const tl = gsap.timeline({ defaults: { duration: 0.6, ease: "power2.out" } });
 
-  // Desplaza suavemente hasta las opciones
-  opciones.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // 4. Animar salida del hero: sube y se desvanece
+  tl.to(heroSection, {
+    y: -80,
+    opacity: 0,
+    onComplete: () => {
+      // 5. Al finalizar, ocultamos el hero y mostramos el panel
+      heroSection.style.display = "none";
+      opciones.style.display = "flex";
+    }
+  });
+
+  // 6. Animar entrada del panel: baja desde arriba
+  tl.from(opciones, {
+    y: -200,
+    opacity: 0
+  });
+
+  // 7. Animar las tarjetas .card una a una
+  gsap.fromTo(".card",
+    { opacity: 0 },
+    {
+      y: -300,
+      opacity: 1,
+      duration: 0.4,
+      ease: "power2.out",
+      stagger: 0.1,
+      clearProps: "all"
+    }
+  );
+
+  // 8. Hacer scroll suave al panel
+  opciones.scrollIntoView({ behavior: "smooth", block: "start" });
 }
+
+
 
 window.addEventListener("DOMContentLoaded", () => {
   const hero = document.querySelector(".hero");
   const h3 = hero.querySelector("h3");
   const h1 = hero.querySelector("h1");
   const boton = hero.querySelector(".hero-button");
+  navbar.style.display = 'none';
 
   // Ocultamos los elementos para animarlos desde 0
   gsap.set([h3, h1, boton], { opacity: 0, y: 50 });

@@ -117,8 +117,7 @@
   background-image: url('images/hero2.jpg');
   background-size: cover;
   background-position: center top;
-  height: calc(100vh - 60px);     /* Ocupa todo el alto menos la barra */
-  margin-top: 60px;               /* Para dejar espacio a la navbar fija */
+  height: 100vh !important;    /* Ocupa todo el alto menos la barra */              /* Para dejar espacio a la navbar fija */
   overflow: hidden;               /* Evita scroll si algo se sale */
   display: flex;
   justify-content: center;       /* Centra el contenido horizontalmente */
@@ -130,6 +129,7 @@
 .hero-content h1 {
   font-size: 3em;
   margin-top: 0.5em;
+  margin-bottom: 1em;
   font-family: 'Ubuntu', sans-serif;
 }
 
@@ -200,6 +200,9 @@
 .card-inquilinos::before {
   background-image: url('images/inquilino.jpg');
 }
+.card-incidencias::before {
+  background-image: url('images/incidencias.jpg');
+}
 .opciones {
   position: relative;
   display: flex;
@@ -212,6 +215,7 @@
   flex-wrap: wrap;
   overflow: hidden;
   z-index: 1;
+   perspective: 600px;
 }
 
 /* Fondo más colorido y menos difuso */
@@ -222,14 +226,11 @@
   left: 0;
   width: 100%;
   height: 100%;
-
-  background-image: url('images/opciones.jpg'); /* Asegúrate de que la ruta sea correcta */
+  background-image: url('images/opciones.png'); /* Asegúrate de que la ruta sea correcta */
   background-size: cover;
   background-position: center;
-
   filter: blur(3px) brightness(1.05) saturate(120%) grayscale(10%);
   opacity: 0.8;
-
   z-index: 0;
 }
 
@@ -257,17 +258,16 @@
 .card::before {
   content: "";
   position: absolute;
-  top: 0;
-  left: -100%; /* Empieza fuera del card */
-  width: 100%;
-  height: 100%;
+  top:   0;
+  left:  -100%;              /* empezamos fuera a la izquierda */
+  width: 100%;  height:100%;
   background-size: cover;
   background-position: center;
-  opacity: 0;
-  transition: left 0.5s ease, opacity 0.5s ease;
-  z-index: 0;
+  opacity: 0;                /* invisible al principio */
+  /* transición de izquierda y opacidad al hacer hover */
+  transition: left 0.3s ease, opacity 0.5s ease;
+  z-index: 1;
 }
-
 .card:hover::before {
   left: 0;        /* Se desliza hacia dentro */
   opacity: 0.3;   /* Se hace visible con transparencia */
@@ -462,7 +462,7 @@ html {
   box-sizing: border-box;
   overflow-y: auto;
   scroll-margin-top: 80px;
-   justify-content: center; 
+  justify-content: center; 
   align-items: center;    
 }
 

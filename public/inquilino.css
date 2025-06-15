@@ -220,6 +220,9 @@
 .card-inquilinos::before {
   background-image: url('images/inquilino.jpg');
 }
+.card-incidencias::before {
+  background-image: url('images/incidencias.jpg');
+}
 .opciones {
   position: relative;
   display: flex;
