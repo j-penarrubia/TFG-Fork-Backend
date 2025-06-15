@@ -5,7 +5,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
   <title>Panel del Inquilino</title>
-  <link rel="stylesheet" href="main.css" />
+
+   <link rel="stylesheet" href="inquilino.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 </head>
 
@@ -39,20 +40,25 @@
   <section id="main" class="main-content">
     <div class="opciones">
 
-      <!-- Sección Crear Incidencia -->
-      <div id="incidenciasSection" class="card-form">
-        <h2>Crear nueva incidencia</h2>
-        <form id="formIncidencia">
-          <div style="text-align:left;">
-            <label for="vivienda">Vivienda:</label><br>
-            <input type="text" id="vivienda" name="direccion_vivienda" required disabled style="width:100%; padding:8px; margin-top:4px;" />
-            <input type="hidden" id="id_vivienda" name="id_vivienda" /> <br><br>
-            <label for="descripcion">Descripción:</label><br>
-            <textarea id="descripcion" name="descripcion" rows="4" required style="width:100%; padding:8px; margin-top:4px;"></textarea> <br><br>
-            <button type="submit" style="padding:10px 20px;">Crear Incidencia</button>
-          </div>
-        </form>
-      </div>
+     <!-- Sección Crear Incidencia -->
+<div id="incidenciasSection">
+  <form id="formIncidencia" class="formulario-modernizado">
+    <h3 class="titulo-formulario-modernizado">Crear nueva incidencia</h3>
+
+    <div class="inputBox filled">
+      <input type="text" id="vivienda" name="direccion_vivienda" required disabled />
+      <span>Vivienda</span>
+      <input type="hidden" id="id_vivienda" name="id_vivienda" />
+    </div>
+
+    <div class="inputBox">
+      <textarea id="descripcion" name="descripcion" rows="4" required></textarea>
+      <span>Descripción</span>
+    </div>
+
+    <button type="submit" class="boton-modernizado">Crear Incidencia</button>
+  </form>
+</div>
 
       <!-- Sección Ver Incidencias -->
       <div id="incidenciasPropias" style="display: none;">
@@ -106,16 +112,21 @@
       const secciones = document.querySelectorAll('.opciones > div');
       const nueva = document.getElementById(id);
 
-      secciones.forEach(sec => {
-        if (sec !== nueva) {
-          gsap.to(sec, { opacity: 0, duration: 0.2, onComplete: () => sec.style.display = 'none' });
-        }
-      });
+ secciones.forEach(sec => {
+  sec.style.opacity = '0';
+  sec.style.display = 'none';
+});
 
-      if (nueva) {
-        nueva.style.display = 'block';
-        gsap.fromTo(nueva, { opacity: 0 }, { opacity: 1, duration: 0.6, delay: 0.2 });
-      }
+if (nueva) {
+  nueva.style.display = 'block';
+
+  // Aparece suavemente
+  gsap.fromTo(nueva,
+    { opacity: 0 },
+    { opacity: 1, duration: 0.9, ease: "power1.out" }
+  );
+}
+
 
       document.querySelectorAll('.nav-links a').forEach(link => {
         const onclick = link.getAttribute("onclick");

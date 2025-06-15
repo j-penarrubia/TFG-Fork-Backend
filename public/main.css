@@ -126,17 +126,53 @@
   color: white;
 }
 
+/* Hero section: mantén lo que ya tienes */
+.hero {
+  background-image: url('images/hero2.jpg');
+  background-size: cover;
+  background-position: center top;
+  height: calc(100vh - 60px);
+  margin-top: 60px;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+/* Contenedor en columna con gap uniforme */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;               /* espacio igual entre cada elemento */
+  width: 100%;
+  max-width: 800px;        /* opcional, para no estirar demasiado */
+  padding: 0 1rem;         /* márgenes laterales */
+}
+
+/* Unificamos fuente, tamaño y eliminamos márgenes */
+.hero-content h1,
+.hero-content h3,
+.hero-button {
+  font-family: 'Ubuntu';
+  font-size: 2rem;         /* mismo tamaño de letra */
+  margin: 0;               /* quita cualquier espacio extra */
+}
+
+/* Ajustes específicos */
 .hero-content h1 {
-  font-size: 3em;
-  margin-top: 0.5em;
-  font-family: 'Ubuntu', sans-serif;
+  font-weight: 700;
 }
 
 .hero-content h3 {
-  font-family: 'Ubuntu', sans-serif;
-  font-size: 1.2em;
+  font-weight: 400;
+  opacity: 0.9;
 }
 
+/* Botón ya sin margin-top y mismo tamaño de letra */
 .hero-button {
   padding: 10px 20px;
   background-color: white;
@@ -145,8 +181,14 @@
   border: 2px solid #002f4b;
   font-weight: bold;
   transition: 0.3s;
-  margin-top: 120px;
+  /* margin-top: eliminado */
 }
+
+.hero-button:hover {
+  background-color: #002f4b;
+  color: white;
+}
+
 
 .hero-button:hover {
   background-color: #002f4b;
@@ -680,7 +722,11 @@ form button[type="submit"]:hover {
   transition: 0.4s ease all;
   background-color: #f1f1f1;
 }
-
+.inputBox.filled span {
+  transform: translateY(-20px); /* o lo que uses para levantar la etiqueta */
+  font-size: 0.75em; /* o el tamaño pequeño que uses */
+  color: #333; /* color de etiqueta activa */
+}
 .boton-modernizado {
   white-space: nowrap;  
   padding: 10px 20px; 
