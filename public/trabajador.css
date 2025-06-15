@@ -506,7 +506,7 @@ form textarea:focus {
 }
 
 /* Ocultamos el estilo original del checkbox */
-.formulario-incidencia input[type="checkbox"] {
+.formulario-incidencia input[type="checkbox"] { 
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
