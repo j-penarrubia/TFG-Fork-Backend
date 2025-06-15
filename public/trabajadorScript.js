@@ -1,3 +1,6 @@
+let trabajadores = [];
+
+
 document.addEventListener("DOMContentLoaded", function () {
     mostrarSeccion('incidenciasSection');
     const id_trabajador = getCookie('id_usuario');
@@ -20,6 +23,46 @@ document.addEventListener("DOMContentLoaded", function () {
                 td1.innerHTML = `${i.vivienda.direccion}, Esc. ${i.vivienda.escalera} Piso: ${i.vivienda.piso} ${i.vivienda.letra}`;
                 tr.appendChild(td1);
 
+                td1.style.cursor = 'pointer';
+                td1.addEventListener('click', () => {
+                    const nextRow = tr.nextSibling;
+                    if (nextRow && nextRow.classList.contains('seguimiento-row')) {
+                        nextRow.remove();
+                    } else if (i.seguimiento && i.seguimiento.length > 0) {
+                        const seguimientoTr = document.createElement('tr');
+                        seguimientoTr.classList.add('seguimiento-row');
+
+                        const seguimientoTd = document.createElement('td');
+                        seguimientoTd.colSpan = 5;
+                        seguimientoTd.innerHTML =
+                            `
+                            <div style="background: #f9f9f9; padding: 10px;">
+                                <h3 style="margin-bottom: 10px;">Seguimiento de la incidencia</h3>
+                                <table style="width: 100%;">
+                                    <thead>
+                                        <tr>
+                                            <th>Fecha</th>
+                                            <th>Trabajador</th>
+                                            <th colspan="2">Mensaje</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${i.seguimiento.map(s => `
+                                            <tr>
+                                                <td><strong>${new Date(s.fecha).toLocaleString()}</strong></td>
+                                                <td>${obtenerNombreTrabajador(s.trabajador)} (${obtenerProfesionTrabajador(s.trabajador)})</td>
+                                                <td colspan="2">${s.mensaje}</td>
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        `;
+                        seguimientoTr.appendChild(seguimientoTd);
+                        tr.parentNode.insertBefore(seguimientoTr, tr.nextSibling);
+                    }
+                });
+
                 const td2 = document.createElement('td');
                 td2.innerHTML = `${i.vivienda.inquilino.nombre} ${i.vivienda.inquilino.apellidos} (${i.vivienda.inquilino.telefono})`;
                 tr.appendChild(td2);
@@ -33,11 +76,16 @@ document.addEventListener("DOMContentLoaded", function () {
                     : '';
 
                 const td3 = document.createElement('td');
-                td3.innerHTML = fecha ? `${fechaStr} ${horaStr}` : 'Sin asignar';
+
+                if (onClickHandler != crearFormularioIncidenciaDiaria) {
+                    td3.innerHTML = fecha ? `${fechaStr} ${horaStr}` : 'Sin asignar';
+                } else {
+                    td3.innerHTML = fecha ? `${horaStr}` : 'Sin asignar';
+                }
                 tr.appendChild(td3);
 
                 const td4 = document.createElement('td');
-                td4.textContent = i.solucionada ? 'Sí' : 'No';
+                td4.textContent = i.descripcion;
                 tr.appendChild(td4);
 
                 const td5 = document.createElement('td');
@@ -450,3 +498,24 @@ function crearFormularioIncidenciaDiaria(data, deshabilitado = false) {
         if (e.target === modal) modal.style.display = 'none';
     };
 }
+
+async function cargarTrabajadores() {
+    try {
+        const res = await fetch('/api/trabajadores');
+        trabajadores = await res.json();
+    } catch (error) {
+        console.error("Error cargando trabajadores:", error);
+    }
+}
+
+const obtenerNombreTrabajador = (id) => {
+    const t = trabajadores.find(t => t.id === id);
+    return t ? `${t.nombre} ${t.apellidos}` : `#${id || 'N/A'}`;
+};
+
+const obtenerProfesionTrabajador = (id) => {
+    const t = trabajadores.find(t => t.id === id);
+    return t ? `${t.profesion}` : `#${id || 'N/A'}`;
+};
+
+cargarTrabajadores();
