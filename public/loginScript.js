@@ -1,3 +1,38 @@
+function animarBienvenida(callback) {
+    const welcome = document.querySelector("#overlay h1");
+    // 1.1 - Separa texto en spans
+    const letters = welcome.textContent.split("");
+    welcome.textContent = "";
+    welcome.style.overflow = "hidden";
+    welcome.style.display = "inline-block";
+    letters.forEach(letter => {
+        const span = document.createElement("span");
+        span.className = "loading__letter";
+        span.textContent = letter;
+        welcome.appendChild(span);
+    });
+    // 1.2 - Aplica tu timeline
+    const tl = gsap.timeline();
+    tl.from(".loading__letter", {
+        yPercent: 100,
+        duration: 1.5,
+        stagger: { each: 0.1, from: "center" },
+        ease: "expo.out"
+    })
+    .to(".loading__letter", {
+        yPercent: -100,
+        duration: 1,
+        stagger: { each: 0.1, from: "center" },
+        ease: "expo.inOut"
+    })
+    .to("#overlay", {
+        opacity: 0,
+        duration: 0.5,
+        onComplete: callback  // cuando termine, redirigimos
+    });
+}
+
+//Lógica
 document.getElementById("formularioLogin").addEventListener("submit", async function (event) {
     event.preventDefault();
 
@@ -31,10 +66,12 @@ async function logearUsuario(user, password) {
             const data = await response.json();
             let modal = document.getElementById('loadingModal');
             modal.style.display = 'flex';
+            document.getElementById('overlay').style.display = 'flex';
+            animarBienvenida(function(){ /* vacío, dejamos el setTimeout tal cual */ });
             console.log(data.message);
             setTimeout(() => {
                 window.location.href = '/principal';
-            }, 3000);
+            }, 4000);
         } else {
             const error = await response.json();
             console.error("Error:", error.error);

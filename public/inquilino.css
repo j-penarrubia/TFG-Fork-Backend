@@ -36,6 +36,7 @@
 }
 .nav-links {
   position: relative;
+    margin-left: -100px; 
 }
 
 .logo {
@@ -87,30 +88,8 @@
   display: block;
 }
 
-.nav-links ul li .submenu {
-  display: none;
-  position: absolute;
-  background-color: #000000;
-  min-width: 180px;
-  top: 100%;
-  left: 0;
-  z-index: 10;
-  border-radius: 5px;
-}
 
-.nav-links ul li .submenu li a {
-  color: white;
-  padding: 10px;
-  border-bottom: 1px solid #004766;
-}
 
-.nav-links ul li .submenu li a:hover {
-  background-color: #005c87;
-}
-
-.nav-links ul li:hover .submenu {
-  display: block;
-}
 /* Hero section */
 .hero {
   background-image: url('images/hero2.jpg');
@@ -246,15 +225,19 @@
   display: flex;
   flex-direction: row;
   justify-content: center;
-  align-items: center;
+  align-items: flex-start;
+  padding-top: 7em;
   gap: 30px;
-  padding: 4em 2em;
   min-height: 100vh;
   flex-wrap: wrap;
   overflow: hidden;
   z-index: 1;
 }
-
+#incidenciasPropias {
+  align-self: flex-start;
+  margin-top: 1.5em;
+  padding-top: 1em;
+}
 /* Fondo más colorido y menos difuso */
 .opciones::before {
   content: "";
@@ -648,6 +631,8 @@ form button[type="submit"]:hover {
 
 /* Formulario  */
 
+/* Formulario  */
+
 .formulario-modernizado {
   background: #f1f1f1;
   padding: 2em;
@@ -722,11 +707,7 @@ form button[type="submit"]:hover {
   transition: 0.4s ease all;
   background-color: #f1f1f1;
 }
-.inputBox.filled span {
-  transform: translateY(-20px); /* o lo que uses para levantar la etiqueta */
-  font-size: 0.75em; /* o el tamaño pequeño que uses */
-  color: #333; /* color de etiqueta activa */
-}
+
 .boton-modernizado {
   white-space: nowrap;  
   padding: 10px 20px; 

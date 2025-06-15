@@ -100,6 +100,7 @@ function formatearFechaParaInput(fechaISO) {
 
 function crearFormularioIncidencia(data, deshabilitado = false) {
     const form = document.createElement('form');
+    form.className = 'formulario-incidencia';
     form.style.border = '1px solid #ccc';
     form.style.padding = '10px';
     form.style.marginTop = '5px';
@@ -200,12 +201,7 @@ function crearFormularioIncidencia(data, deshabilitado = false) {
     const checkboxTrabajador = document.createElement('input');
     checkboxTrabajador.type = 'checkbox';
     checkboxTrabajador.name = 'checkboxTrabajador';
-    checkboxTrabajador.style.width = '16px';
-    checkboxTrabajador.style.height = '16px';
-    checkboxTrabajador.style.appearance = 'auto';
-    checkboxTrabajador.style.opacity = '1';
-    checkboxTrabajador.style.position = 'static';
-    checkboxTrabajador.style.marginLeft = '5px';
+    checkboxTrabajador.className = 'checkbox-personalizado';
     checkboxTrabajador.disabled = deshabilitado;
     labelCambio.appendChild(checkboxTrabajador);
     form.appendChild(labelCambio);
@@ -215,14 +211,12 @@ function crearFormularioIncidencia(data, deshabilitado = false) {
     labelSolucionada.textContent = 'Solucionada: ';
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
+    checkbox.className = 'checkbox-personalizado';
     checkbox.name = 'solucionada';
     checkbox.checked = incidencia.solucionada === true;
-    checkbox.style.width = '16px';
-    checkbox.style.height = '16px';
-    checkbox.style.appearance = 'auto';
-    checkbox.style.opacity = '1';
-    checkbox.style.position = 'static';
-    checkbox.style.marginLeft = '5px';
+    checkbox.className = 'checkbox-personalizado';
+    checkboxTrabajador.className = 'checkbox-personalizado';
+
     checkbox.disabled = deshabilitado;
     labelSolucionada.appendChild(checkbox);
     form.appendChild(labelSolucionada);

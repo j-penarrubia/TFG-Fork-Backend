@@ -1,25 +1,34 @@
 async function getVivienda() {
     let id_inquilino = getCookie('id_usuario');
     const inquilino = await getInquilino(id_inquilino);
+
     try {
         const res = await fetch(`/api/vivienda/${encodeURIComponent(inquilino.vivienda_id)}`);
         if (!res.ok) throw new Error(`Error en la solicitud: ${res.status}`);
+
         const vivienda = await res.json();
 
         const viviendaInput = document.getElementById("vivienda");
         const viviendaIdInput = document.getElementById("id_vivienda");
 
+        
         if (viviendaInput && viviendaIdInput) {
             viviendaInput.value = vivienda.direccion;
             viviendaIdInput.value = vivienda.id;
+
+            if (vivienda.direccion.trim() !== "") {
+                viviendaInput.classList.add("con-dato");
+            }
         }
 
         console.log("La vivienda:", vivienda);
+
     } catch (error) {
         console.error("Error al obtener la vivienda:", error.message);
         return null;
     }
 }
+
 
 function getCookie(name) {
     const value = `; ${document.cookie}`;

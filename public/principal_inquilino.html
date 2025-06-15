@@ -14,18 +14,20 @@
 
   <!-- Navbar -->
   <nav class="navbar">
-    <div class="logo">Panel del Inquilino</div>
+    <div class="logo">
+      <img src="./images/logo.png" alt="Logotipo Gestiones Tarealba" class="logo-imagen">
+    </div>
   <div class="nav-links">
   <div id="resaltador-menu"></div> 
   <ul>
-    <li>
-      <a href="#incidenciasSection" onclick="mostrarSeccion('incidenciasSection')" class="active">
-        Crear Incidencia
+        <li>
+      <a href="#incidenciasPropias" onclick="mostrarSeccion('incidenciasPropias')">
+        Mis incidencias
       </a>
     </li>
     <li>
-      <a href="#incidenciasPropias" onclick="mostrarSeccion('incidenciasPropias')">
-        Mis incidencias
+      <a href="#incidenciasSection" onclick="mostrarSeccion('incidenciasSection')" class="active">
+        Crear Incidencia
       </a>
     </li>
   </ul>
@@ -62,7 +64,7 @@
 
       <!-- Sección Ver Incidencias -->
       <div id="incidenciasPropias" style="display: none;">
-        <h2 style="padding:8px; margin-top:4px;">Mis incidencias</h2>
+        <h2 class="titulo-seccion">Mis incidencias</h2>
         <div class="tabla-container">
           <table class="card__table">
             <thead>
@@ -103,8 +105,8 @@
   gsap.to(resaltador, {
     x: left,
     width: width,
-    duration: 0.6,
-    ease: "power2.out"
+    duration: 1.2,
+    ease: "bounce.out"
   });
 }
 
@@ -123,7 +125,8 @@ if (nueva) {
   // Aparece suavemente
   gsap.fromTo(nueva,
     { opacity: 0 },
-    { opacity: 1, duration: 0.9, ease: "power1.out" }
+    { opacity: 1, duration: 1.5,
+         ease: "power1.out" }
   );
 }
 
@@ -137,7 +140,7 @@ if (nueva) {
     }
 
  document.addEventListener("DOMContentLoaded", () => {
-  mostrarSeccion('incidenciasSection');
+  mostrarSeccion('incidenciasPropias');
 
   // Al cargar, movemos el resaltador al enlace activo por defecto
   const enlaceActivo = document.querySelector(".nav-links a.active");
