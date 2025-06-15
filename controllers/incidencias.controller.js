@@ -99,7 +99,7 @@ exports.getIncidencias = async (req, res) => {
 exports.updateIncidencia = async (req, res) => {
   try {
     const id = req.params.id;
-    const { descripcion, id_trabajador, fecha_visita, seguimiento, solucionada } = req.body;
+    let { descripcion, id_trabajador, fecha_visita, seguimiento, solucionada, cambioTrabajador } = req.body;
 
     const incidenciaExistente = await incidencia.findByPk(id);
     if (!incidenciaExistente) {
@@ -119,6 +119,10 @@ exports.updateIncidencia = async (req, res) => {
       };
 
       historialActual.push(nuevoRegistro);
+    }
+
+    if (cambioTrabajador === true) {
+      id_trabajador = null
     }
 
     await incidencia.update(

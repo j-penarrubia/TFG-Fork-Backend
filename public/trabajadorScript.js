@@ -58,7 +58,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function getCookie(name) {
     const value = `; ${document.cookie} `;
     const parts = value.split(`; ${name}=`);
-    if (parts.length === 2) return parts.pop().split(';').shift();
+    if (parts.length === 2) return parts.pop().split(';').shift().trim();
 }
 
 function formatearFechaParaInput(fechaISO) {
@@ -214,10 +214,11 @@ function crearFormularioIncidencia(data, deshabilitado = false) {
         const fecha = new Date(inputFecha.value);
 
         const datos = {
-            id_trabajador: checkboxTrabajador.checked ? null : getCookie('id_usuario'),
+            id_trabajador: getCookie('id_usuario').toString(),
             fecha_visita: isNaN(fecha.getTime()) ? null : fecha.toISOString(),
             seguimiento: seguimiento.value,
-            solucionada: checkbox.checked
+            solucionada: checkbox.checked,
+            cambioTrabajador: checkboxTrabajador.checked
         };
 
         fetch(`/api/incidencias/${incidencia.id}`, {
