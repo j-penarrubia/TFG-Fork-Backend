@@ -1,21 +1,25 @@
-
-
 /* --- CARD-FORM (estilo de contenedor de incidencias) --- */
-.card, .card-form {
-  background: linear-gradient(135deg, #ffffff, #f4f4f4); /* Fondo con degradado suave */
+.card,
+.card-form {
+  background: linear-gradient(135deg, #ffffff, #f4f4f4);
+  /* Fondo con degradado suave */
   padding: 2em;
   width: auto;
   max-width: 600px;
   text-align: center;
   border-radius: 12px;
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); /* Sombra más suave */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  /* Sombra más suave */
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.card:hover, .card-form:hover {
-  transform: translateY(-8px); /* Se levanta un poco */
+.card:hover,
+.card-form:hover {
+  transform: translateY(-8px);
+  /* Se levanta un poco */
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
 }
+
 /* --- EFECTO DE ENLACE ACTIVO --- */
 .nav-links a.active {
   text-decoration: underline;
@@ -27,3 +31,37 @@ html {
   padding-top: 70px;
 }
 
+/* PARA LA VENTANA MODAL*/
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.modal-content {
+  background-color: white;
+  padding: 20px;
+  max-width: 600px;
+  width: 90%;
+  border-radius: 10px;
+  position: relative;
+  overflow-y: auto;
+  max-height: 90vh;
+}
+
+.cerrar-modal {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #333;
+}

@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
             data.forEach(i => {
                 const tr = document.createElement('tr');
+                console.log(i);
 
                 const td1 = document.createElement('td');
                 td1.innerHTML = `${i.vivienda.direccion}, Esc. ${i.vivienda.escalera} Piso: ${i.vivienda.piso} ${i.vivienda.letra}`;
@@ -30,7 +31,7 @@ document.addEventListener("DOMContentLoaded", function () {
                 const fechaFormateada = `${fechaStr} ${horaStr}`;
 
                 const td3 = document.createElement('td');
-                td3.innerHTML = `${fechaFormateada}`
+                td3.innerHTML = fechaFormateada === '1 de enero de 1970 01:00' ? 'Sin asignar' : fechaFormateada;
                 tr.appendChild(td3);
 
                 const td4 = document.createElement('td');
@@ -38,7 +39,11 @@ document.addEventListener("DOMContentLoaded", function () {
                 tr.appendChild(td4);
 
                 const td5 = document.createElement('td');
-                td5.innerHTML = 'Aquí le calzo el botón si todo va bien'
+                td5.innerHTML = `<button
+                    onclick="crearFormularioIncidencia(this, false)"
+                    data-incidencia='${JSON.stringify(i)}'>
+                    Actualizar incidencia
+                    </button>`;
                 tr.appendChild(td5);
 
                 tbody.appendChild(tr);
@@ -51,7 +56,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 
 function getCookie(name) {
-    const value = `; ${document.cookie}`;
+    const value = `; ${document.cookie} `;
     const parts = value.split(`; ${name}=`);
     if (parts.length === 2) return parts.pop().split(';').shift();
 }
@@ -60,15 +65,17 @@ function formatearFechaParaInput(fechaISO) {
     if (!fechaISO) return '';
     const d = new Date(fechaISO);
     const pad = n => n.toString().padStart(2, '0');
-    return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    return `${d.getFullYear()} -${pad(d.getMonth() + 1)} -${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())} `;
 }
 
-function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabajador) {
+function crearFormularioIncidencia(data, deshabilitado = false) {
     const form = document.createElement('form');
     form.style.border = '1px solid #ccc';
     form.style.padding = '10px';
     form.style.marginTop = '5px';
     form.style.backgroundColor = '#f9f9f9';
+
+    const incidencia = JSON.parse(data.dataset.incidencia);
 
     const labelDescripcion = document.createElement('label');
     labelDescripcion.textContent = 'Descripción:';
@@ -94,7 +101,7 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabaja
     inputFecha.name = 'fecha_visita';
     inputFecha.value = formatearFechaParaInput(incidencia.fecha_visita);
     inputFecha.disabled = deshabilitado;
-    inputFecha.style.display = 'none'; // Oculto visualmente
+    inputFecha.style.display = 'none';
     labelFecha.appendChild(inputFecha);
 
     // Input visual para seleccionar
@@ -133,7 +140,6 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabaja
                 maxTime: "20:00",
                 disable: [
                     function (date) {
-                        // Sólo lunes a viernes
                         return (date.getDay() === 0 || date.getDay() === 6);
                     }
                 ],
@@ -159,6 +165,21 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabaja
     form.appendChild(labelSeguimiento);
     form.appendChild(document.createElement('br'));
 
+    const labelCambio = document.createElement('label');
+    labelCambio.textContent = 'Cambio de trabajador: ';
+    const checkboxTrabajador = document.createElement('input');
+    checkboxTrabajador.type = 'checkbox';
+    checkboxTrabajador.name = 'checkboxTrabajador';
+    checkboxTrabajador.style.width = '16px';
+    checkboxTrabajador.style.height = '16px';
+    checkboxTrabajador.style.appearance = 'auto';
+    checkboxTrabajador.style.opacity = '1';
+    checkboxTrabajador.style.position = 'static';
+    checkboxTrabajador.style.marginLeft = '5px';
+    checkboxTrabajador.disabled = deshabilitado;
+    labelCambio.appendChild(checkboxTrabajador);
+    form.appendChild(labelCambio);
+    form.appendChild(document.createElement('br'));
 
     const labelSolucionada = document.createElement('label');
     labelSolucionada.textContent = 'Solucionada: ';
@@ -190,10 +211,11 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabaja
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 
+        const fecha = new Date(inputFecha.value);
+
         const datos = {
-            id_trabajador: id_trabajador,
-            descripcion: textarea.value,
-            fecha_visita: inputFecha.value,
+            id_trabajador: checkboxTrabajador.checked ? null : getCookie('id_usuario'),
+            fecha_visita: isNaN(fecha.getTime()) ? null : fecha.toISOString(),
             seguimiento: seguimiento.value,
             solucionada: checkbox.checked
         };
@@ -219,5 +241,15 @@ function crearFormularioIncidencia(incidencia, deshabilitado = false, id_trabaja
             });
     });
 
-    return form;
+    const contenedor = document.getElementById('contenidoFormulario');
+    contenedor.innerHTML = '';
+    contenedor.appendChild(form);
+
+    const modal = document.getElementById('modalFormularioIncidencia');
+    modal.style.display = 'flex';
+
+    modal.querySelector('.cerrar-modal').onclick = () => modal.style.display = 'none';
+    modal.onclick = e => {
+        if (e.target === modal) modal.style.display = 'none';
+    };
 }
