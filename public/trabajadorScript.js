@@ -164,6 +164,11 @@ function crearFormularioIncidencia(data, deshabilitado = false) {
 
     const incidencia = JSON.parse(data.dataset.incidencia);
 
+    const titulo = document.createElement('h3');
+    titulo.textContent = 'Detalle de la incidencia'
+    titulo.style.fontSize = '1.5rem';
+    titulo.style.marginBottom = '1rem'; 
+    form.appendChild(titulo);
     const labelDescripcion = document.createElement('label');
     labelDescripcion.textContent = 'Descripción:';
     const textarea = document.createElement('textarea');
