@@ -598,7 +598,7 @@ async function verDetallesIncidencia(idIncidencia) {
     subFila.classList.add('subrow');
 
     const celda = document.createElement('td');
-    celda.setAttribute('colspan', 4);
+    celda.setAttribute('colspan', 5);
 
     const obtenerNombreTrabajador = (id) => {
       const t = trabajadores.find(t => t.id === id);
@@ -648,7 +648,7 @@ async function verDetallesIncidencia(idIncidencia) {
               <input type="hidden" name="id_vivienda" value=${incidencia.id_vivienda}>
             </tr>
             <tr>
-              <td colspan="5" style="background-color: white; border-bottom: none;">
+              <td colspan="6" style="background-color: white; border-bottom: none;">
                 <br>
                   <button type="submit">Guardar cambios</button>
                 <br>
@@ -657,7 +657,7 @@ async function verDetallesIncidencia(idIncidencia) {
             </tr>
             ${incidencia.seguimiento && incidencia.seguimiento.length > 0 ? `
           <tr>
-           <td colspan="5" style="background-color: white; border-bottom: none;">
+           <td colspan="6" style="background-color: white; border-bottom: none;">
             <h3 style="font-size: 1.2em; font-weight: bold; padding: 8px; margin: 0;">
               Seguimiento de la incidencia
             </h3>
@@ -667,7 +667,7 @@ async function verDetallesIncidencia(idIncidencia) {
             <tr>
               <th>Fecha</th>
               <th>Trabajador</th>
-              <th colspan="2">Mensaje</th>
+              <th colspan="3">Mensaje</th>
             </tr>
           </thead>
           ${incidencia.seguimiento.map(s => `
