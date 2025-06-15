@@ -2,8 +2,6 @@ document.addEventListener("DOMContentLoaded", function () {
     mostrarSeccion('incidenciasSection');
     const id_trabajador = getCookie('id_usuario');
 
-    let formularioAbierto = null;
-
     fetch(`/api/incidencias?id_trabajador=${encodeURIComponent(id_trabajador)}`)
         .then(res => res.json())
         .then(data => {
@@ -12,43 +10,75 @@ document.addEventListener("DOMContentLoaded", function () {
             const tabla = document.getElementById('tablaIncidencias');
             const tbody = tabla.querySelector('tbody');
 
-            data.forEach(i => {
+            const tablaDia = document.getElementById('tablaIncidenciasHoy');
+            const tbodyDia = tablaDia.querySelector('tbody');
+
+            function crearFilaIncidencia(i, soloHora = false) {
                 const tr = document.createElement('tr');
-                console.log(i);
 
                 const td1 = document.createElement('td');
-                td1.innerHTML = `${i.vivienda.direccion}, Esc. ${i.vivienda.escalera} Piso: ${i.vivienda.piso} ${i.vivienda.letra}`;
-                tr.appendChild(td1)
+                td1.textContent = `${i.vivienda.direccion}, Esc. ${i.vivienda.escalera} Piso: ${i.vivienda.piso} ${i.vivienda.letra}`;
+                tr.appendChild(td1);
 
                 const td2 = document.createElement('td');
-                td2.innerHTML = `${i.vivienda.inquilino.nombre} ${i.vivienda.inquilino.apellidos} (${i.vivienda.inquilino.telefono})`
+                td2.textContent = `${i.vivienda.inquilino.nombre} ${i.vivienda.inquilino.apellidos} (${i.vivienda.inquilino.telefono})`;
                 tr.appendChild(td2);
 
-                const fecha = new Date(i.fecha_visita);
-                const opcionesFecha = { day: 'numeric', month: 'long', year: 'numeric' };
-                const fechaStr = fecha.toLocaleDateString('es-ES', opcionesFecha);
-                const horaStr = fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
-                const fechaFormateada = `${fechaStr} ${horaStr}`;
+                const fecha = i.fecha_visita ? new Date(i.fecha_visita) : null;
 
                 const td3 = document.createElement('td');
-                td3.innerHTML = fechaFormateada === '1 de enero de 1970 01:00' ? 'Sin asignar' : fechaFormateada;
+                if (fecha) {
+                    if (soloHora) {
+                        const horaStr = fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
+                        td3.textContent = horaStr;
+                    } else {
+                        const opcionesFecha = { day: 'numeric', month: 'long', year: 'numeric' };
+                        const fechaStr = fecha.toLocaleDateString('es-ES', opcionesFecha);
+                        const horaStr = fecha.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', hour12: false });
+                        td3.textContent = `${fechaStr} ${horaStr}`;
+                    }
+                } else {
+                    td3.textContent = soloHora ? 'Sin asignar' : 'Sin asignar';
+                }
                 tr.appendChild(td3);
 
                 const td4 = document.createElement('td');
-                td4.innerHTML = `${i.solucionada ? 'Sí' : 'No'}`
+                td4.textContent = i.solucionada ? 'Sí' : 'No';
                 tr.appendChild(td4);
 
                 const td5 = document.createElement('td');
-                td5.innerHTML = `<button
-                    onclick="crearFormularioIncidencia(this, false)"
-                    data-incidencia='${JSON.stringify(i)}'>
-                    Actualizar incidencia
-                    </button>`;
+                const btn = document.createElement('button');
+                btn.textContent = 'Actualizar incidencia';
+                btn.setAttribute('data-incidencia', JSON.stringify(i));
+                btn.onclick = function () {
+                    crearFormularioIncidencia(btn, false);
+                };
+                td5.appendChild(btn);
                 tr.appendChild(td5);
 
-                tbody.appendChild(tr);
-            });
+                return tr;
+            }
 
+            data.forEach(i => {
+                // Crear fila para la tabla general
+                const filaGeneral = crearFilaIncidencia(i);
+                tbody.appendChild(filaGeneral);
+
+                // Comprobar si la incidencia es para hoy
+                if (i.fecha_visita) {
+                    const fecha = new Date(i.fecha_visita);
+                    const hoy = new Date();
+                    const esHoy = fecha.getFullYear() === hoy.getFullYear() &&
+                        fecha.getMonth() === hoy.getMonth() &&
+                        fecha.getDate() === hoy.getDate();
+
+                    if (esHoy) {
+                        // Crear fila para la tabla de hoy (solo con hora en la columna fecha)
+                        const filaHoy = crearFilaIncidencia(i, true);
+                        tbodyDia.appendChild(filaHoy);
+                    }
+                }
+            });
         })
         .catch(error => {
             console.error('Error al cargar incidencias:', error);

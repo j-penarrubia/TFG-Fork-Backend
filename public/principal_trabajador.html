@@ -23,7 +23,7 @@
                         onclick="event.preventDefault(); mostrarSeccion('incidenciasSection')">Incidencias</a>
                 </li>
                 <li>
-                    <a href="#" data-section="incidenciasSection"
+                    <a href="#" data-section="incidenciasDia"
                         onclick="event.preventDefault(); mostrarSeccion('incidenciasDia')">
                         Incidencias del día
                     </a>
@@ -71,7 +71,7 @@
 
             <section id="incidenciasDia" class="seccion-completa" style="display: none">
                 <h2 class="titulo-seccion">Incidencias programadas para hoy</h2>
-                <div id="listadoIncidencias">
+                <div id="listadoIncidenciasDia">
                     <div class="tabla-container">
                         <table class="card__table" id="tablaIncidenciasHoy">
                             <thead>
@@ -92,6 +92,7 @@
 
                 <hr />
             </section>
+        </div>
     </section>
 
     <script>

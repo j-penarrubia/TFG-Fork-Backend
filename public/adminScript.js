@@ -730,12 +730,7 @@ async function verDetallesIncidencia(idIncidencia) {
           defaultDate: inputFecha.value,
           minTime: "09:00",
           maxTime: "20:00",
-          disable: [
-            function (date) {
-              // Sólo lunes a viernes
-              return (date.getDay() === 0 || date.getDay() === 6);
-            }
-          ],
+          
           minuteIncrement: 60,
           onChange: function (selectedDates, dateStr) {
             inputFecha.value = dateStr;
