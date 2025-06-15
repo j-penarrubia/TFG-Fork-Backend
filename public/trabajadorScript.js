@@ -1,4 +1,6 @@
 let trabajadores = [];
+let calendar;
+let eventos = [];
 
 
 document.addEventListener("DOMContentLoaded", function () {
@@ -9,6 +11,21 @@ document.addEventListener("DOMContentLoaded", function () {
         .then(res => res.json())
         .then(data => {
             incidenciasGlobal = data;
+            console.log(data);
+
+            data.forEach(i => {
+                if (i.fecha_visita) {
+                    eventos.push({
+                        title: i.vivienda?.inquilino?.nombre && i.vivienda?.inquilino?.apellidos
+                            ? `${i.vivienda.inquilino.nombre} ${i.vivienda.inquilino.apellidos}`
+                            : 'Incidencia',
+                        start: new Date(i.fecha_visita),
+                        backgroundColor: '#2563eb',
+                        borderColor: '#1d4ed8',
+                        textColor: '#ffffff'
+                    });
+                }
+            });
 
             const tabla = document.getElementById('tablaIncidencias');
             const tbody = tabla.querySelector('tbody');
@@ -416,6 +433,48 @@ function crearFormularioIncidenciaDiaria(data, deshabilitado = false) {
     form.appendChild(labelSeguimiento);
     form.appendChild(document.createElement('br'));
 
+    const calendarioBtn = document.createElement('button');
+    calendarioBtn.type = "button";
+    calendarioBtn.id = "abrirCalendario";
+    calendarioBtn.textContent = "Ver mi calendario";
+
+    calendarioBtn.addEventListener('click', () => {
+        const modal = document.getElementById('modalCalendario');
+        modal.style.display = 'block';
+
+        setTimeout(() => {
+            if (!modal.dataset.iniciado) {
+                const calendar = new FullCalendar.Calendar(document.getElementById('calendario'), {
+                    initialView: 'timeGridWeek',
+                    locale: 'es',
+                    height: 'auto',
+                    slotMinTime: "09:00:00",
+                    slotMaxTime: "21:00:00",
+                    slotDuration: "01:00:00",
+                    allDaySlot: false,
+                    slotLabelFormat: { hour: '2-digit', minute: '2-digit', hour12: false },
+                    hiddenDays: [0, 6],
+                    events: eventos
+                });
+
+                calendar.render();
+                modal.dataset.iniciado = true;
+            }
+        }, 10);
+    });
+
+    // Cierre del modal
+    const cerrarBtn = document.getElementById('cerrarCalendario');
+    if (cerrarBtn) {
+        cerrarBtn.addEventListener('click', () => {
+            const modal = document.getElementById('modalCalendario');
+            modal.style.display = 'none';
+        });
+    }
+
+    form.appendChild(calendarioBtn);
+
+
     const labelCambio = document.createElement('label');
     labelCambio.textContent = 'Cambio de trabajador: ';
     const checkboxTrabajador = document.createElement('input');
@@ -451,7 +510,6 @@ function crearFormularioIncidenciaDiaria(data, deshabilitado = false) {
 
     form.addEventListener('click', e => e.stopPropagation());
 
-    // Evento submit del formulario
     form.addEventListener('submit', function (e) {
         e.preventDefault();
 

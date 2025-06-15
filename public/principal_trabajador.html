@@ -96,6 +96,12 @@
                         <div id="contenidoFormularioDiario"></div>
                     </div>
                 </div>
+                <div id="modalCalendario" class="modal-calendario">
+                    <div class="modal-contenido-calendario">
+                        <span class="cerrar-modal" id="cerrarCalendario">&times;</span>
+                        <div id="calendario"></div>
+                    </div>
+                </div>
             </section>
         </div>
     </section>
@@ -115,6 +121,16 @@
         }
     </script>
     <script src="trabajadorScript.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.17/index.global.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendario');
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth'
+            });
+            calendar.render();
+        });
+    </script>
 
 </body>
 

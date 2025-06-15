@@ -19,41 +19,48 @@
   padding: 0.5em 2em;
   font-family: sans-serif;
   position: fixed;
-  top: 0;         
+  top: 0;
   left: 0;
   width: 100%;
   z-index: 1000;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.2); 
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 #resaltador-menu {
   position: absolute;
-  height: 4px;                     /* Línea delgada como subrayado */
+  height: 4px;
+  /* Línea delgada como subrayado */
   background-color: #F4A261;
-  bottom: 0;                      
-  left: 0;                        
-  width: 0;                      
-  transition: none;              
-  z-index: 5;                     
-  border-radius: 2px;         
-  pointer-events: none;          
+  bottom: 0;
+  left: 0;
+  width: 0;
+  transition: none;
+  z-index: 5;
+  border-radius: 2px;
+  pointer-events: none;
 }
+
 .nav-links {
   position: relative;
-    margin-left: -100px; 
+  margin-left: -100px;
 }
 
 .logo {
-  height: 60px; /* Altura de la barra de navegación menos padding */
+  height: 60px;
+  /* Altura de la barra de navegación menos padding */
   display: flex;
   align-items: center;
 }
 
 .logo-imagen {
-  height: 380px; /* Ocupa toda la altura del contenedor .logo */
-  width: auto; /* Mantiene la proporción */
-  max-height: 150px; /* Controla el tamaño máximo */
-  object-fit: contain; /* Asegura que la imagen no se distorsione */
+  height: 380px;
+  /* Ocupa toda la altura del contenedor .logo */
+  width: auto;
+  /* Mantiene la proporción */
+  max-height: 150px;
+  /* Controla el tamaño máximo */
+  object-fit: contain;
+  /* Asegura que la imagen no se distorsione */
   transition: all 0.3s ease;
 }
 
@@ -97,24 +104,29 @@
 /* ================================= */
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden; /* oculta scroll horizontal */
-  overflow-y: auto;   /* permite scroll vertical */
+  overflow-x: hidden;
+  /* oculta scroll horizontal */
+  overflow-y: auto;
+  /* permite scroll vertical */
   padding-top: 6.5em !important;
 }
 
 .opciones {
   position: relative;
-  padding-top: 2em;               /* deja espacio a la navbar */
-  min-height: calc(100vh - 4em);  /* ajusta la altura */
+  padding-top: 2em;
+  /* deja espacio a la navbar */
+  min-height: calc(100vh - 4em);
+  /* ajusta la altura */
 }
 
 /* Cada sección se solapa y se oculta por defecto */
-.opciones > section {
+.opciones>section {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
-  display: none; /* JS mostrará sólo la activa */
+  display: none;
+  /* JS mostrará sólo la activa */
 }
 
 /* ================================= */
@@ -125,6 +137,7 @@ html {
     opacity: 1;
     transform: translateX(0) rotateY(0deg);
   }
+
   to {
     opacity: 0;
     transform: translateX(-100%) rotateY(15deg);
@@ -136,6 +149,7 @@ html {
     opacity: 0;
     transform: translateX(100%) rotateY(-15deg);
   }
+
   to {
     opacity: 1;
     transform: translateX(0) rotateY(0deg);
@@ -159,7 +173,8 @@ html {
   padding: 1em;
   background-color: #ffffff;
   overflow-y: auto;
-  height: calc(100vh - 4em); /* altura menos navbar */
+  height: calc(100vh - 4em);
+  /* altura menos navbar */
   scroll-margin-top: 2em;
 }
 
@@ -194,16 +209,19 @@ html {
   border-radius: 8px;
   overflow: hidden;
 }
+
 .card h2 {
   font-family: 'Ubuntu', sans-serif;
   position: relative;
   z-index: 1;
 }
+
 .titulo-seccion {
   font-size: 2.8rem;
   font-family: 'Ubuntu', sans-serif;
   color: rgb(0, 0, 0);
-  text-transform: uppercase; /* MAYÚSCULAS */
+  text-transform: uppercase;
+  /* MAYÚSCULAS */
   text-align: center;
   margin-bottom: 0.5em;
   letter-spacing: 1.5px;
@@ -224,13 +242,15 @@ html {
 }
 
 .card__table thead th {
-  background-color: #f37035; /* naranja moderno */
+  background-color: #f37035;
+  /* naranja moderno */
   color: white;
   padding: 16px;
   text-align: center;
   font-weight: bold;
   text-transform: uppercase;
 }
+
 .card__table tbody td {
   padding: 16px;
   text-align: center;
@@ -281,10 +301,11 @@ html {
   left: 0;
   width: 100%;
   height: 100%;
-  display: none; /* JS lo mostrará */
+  display: none;
+  /* JS lo mostrará */
   align-items: center;
   justify-content: center;
-  background: rgba(0,0,0,0.5);
+  background: rgba(0, 0, 0, 0.5);
   z-index: 2000;
 }
 
@@ -304,6 +325,48 @@ html {
   font-size: 1.5rem;
   cursor: pointer;
   color: #333;
+}
+
+#abrirCalendario {
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  background-color: #fef3c7;
+  border: 1px solid #fbbf24;
+  border-radius: 6px;
+  color: #92400e;
+  box-shadow: 1px 1px 4px rgba(251, 191, 36, 0.4);
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  margin-bottom: 8px;
+}
+
+#abrirCalendario:hover {
+  background-color: #f97316;
+  color: white;
+  box-shadow: 1px 1px 6px rgba(249, 115, 22, 0.6);
+}
+
+.modal-calendario {
+  display: none;
+  position: fixed;
+  z-index: 2000;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.4);
+}
+
+.modal-contenido-calendario {
+  background-color: #fff;
+  margin: auto;
+  padding: 20px;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 800px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }
 
 /* ================================= */
@@ -421,8 +484,8 @@ form textarea:focus {
 
 /* === BOTÓN === */
 .formulario-incidencia button[type="submit"] {
- white-space: nowrap;  
-  padding: 10px 20px; 
+  white-space: nowrap;
+  padding: 10px 20px;
   height: 45px;
   width: auto;
   border-radius: 5px;
@@ -463,7 +526,8 @@ form textarea:focus {
 
 /* Estado marcado: fondo verde y símbolo de check */
 .formulario-incidencia input[type="checkbox"]:checked {
-  background-color: #28a745; /* Verde */
+  background-color: #28a745;
+  /* Verde */
   border-color: #28a745;
   border: 2px solid rgba(40, 167, 69, 0.8);
   border-radius: 4px;
@@ -486,7 +550,8 @@ form textarea:focus {
   right: 10px;
   font-size: 35px;
   font-weight: bold;
-  color: #000000; /* Color inicial */
+  color: #000000;
+  /* Color inicial */
   background-color: transparent;
   border: none;
   cursor: pointer;
@@ -496,8 +561,8 @@ form textarea:focus {
 
 /* Al pasar el ratón encima */
 .cerrar-modal:hover {
-  color: #fc0202; /* Verde */
-  transform: scale(1.2); /* Efecto agrandado */
+  color: #fc0202;
+  /* Verde */
+  transform: scale(1.2);
+  /* Efecto agrandado */
 }
-
-
