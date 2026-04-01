@@ -1,48 +1,34 @@
-const { Sequelize } = require('sequelize');
+import { Sequelize, DataTypes } from 'sequelize';
+import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
+import usuarioModel from './usuarios.js';
 
-// Conexión a base de datos en supabase
-const sequelize = new Sequelize('postgresql://postgres.wdgcuaojrrkanpyjbgeo:sinanimodelucro@aws-0-eu-west-3.pooler.supabase.com:6543/postgres', {
-  dialect: 'postgres',
-  protocol: 'postgres',
-  logging: true,
-  dialectOptions: {
-    family: 4,
-    ssl: {
-      require: true,
-      rejectUnauthorized: false,
-    }
+if (process.env.NODE_ENV !== 'production') {
+  const __filename = fileURLToPath(import.meta.url);
+  const __dirname = path.dirname(__filename);
+  const envPath = path.join(__dirname, '../.env');
+
+  dotenv.config({ path: envPath });
+}
+
+const sequelize = new Sequelize(
+  process.env.DB_NAME,
+  process.env.DB_USER,
+  process.env.DB_PASSWORD,
+  {
+    host: process.env.DB_HOST,
+    port: process.env.DB_PORT,
+    dialect: 'postgres',
+    dialectOptions: {
+      ssl: {
+        require: true,
+        rejectUnauthorized: false
+      }
+    },
+    logging: false
   }
-});
+);
 
-const db = {};
-db.sequelize = sequelize;
-db.Sequelize = Sequelize;
-
-// Modelos
-
-db.empresas = require('./empresas')(sequelize, Sequelize);
-db.incidencias = require('./incidencias')(sequelize, Sequelize);
-db.inquilinos = require('./inquilinos')(sequelize, Sequelize);
-db.trabajadores = require('./trabajadores')(sequelize, Sequelize);
-db.viviendas = require('./viviendas')(sequelize, Sequelize);
-db.Usuario = require('./usuarios')(sequelize, Sequelize);
-
-// Relaciones
-
-// empresas - trabajadores
-db.empresas.hasMany(db.trabajadores, { foreignKey: 'id_empresa', as: 'trabajadores', onUpdate: 'CASCADE', onDelete: 'CASCADE' , });
-db.trabajadores.belongsTo(db.empresas, { foreignKey: 'id_empresa', as: 'empresa', onUpdate: 'CASCADE', onDelete: 'CASCADE' });
-
-// viviendas - incidencias
-db.viviendas.hasMany(db.incidencias, { foreignKey: 'id_vivienda',as: 'incidencias'  });
-db.incidencias.belongsTo(db.viviendas, { foreignKey: 'id_vivienda', as: 'vivienda' });
-
-// trabajadores - incidencias
-db.trabajadores.hasMany(db.incidencias, { foreignKey: 'id_trabajador', as: 'incidencias' });
-db.incidencias.belongsTo(db.trabajadores, { foreignKey: 'id_trabajador', as: 'trabajador' });
-
-// viviendas - inquilinos
-db.viviendas.hasOne(db.inquilinos, { foreignKey: 'vivienda_id', as: 'inquilino' });
-db.inquilinos.belongsTo(db.viviendas, { foreignKey: 'vivienda_id', as: 'vivienda' });
-
-module.exports = db;
+const Usuario = usuarioModel(sequelize, DataTypes);
+export { sequelize, Usuario };

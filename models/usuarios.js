@@ -1,31 +1,37 @@
-module.exports = (sequelize, DataTypes) => {
+export default (sequelize, DataTypes) => {
   const Usuario = sequelize.define('Usuario', {
     id: {
-      type: DataTypes.BIGINT,
+      type: DataTypes.UUID,
       primaryKey: true,
-      autoIncrement: true
-    },
-    created_at: {
-      type: DataTypes.DATE,
-      allowNull: false,
-      defaultValue: DataTypes.NOW
-    },
-    rol: {
-      type: DataTypes.STRING,
       allowNull: false
+    },
+    correo: {
+      type: DataTypes.STRING(255),
+      allowNull: false,
+      unique: true // El correo SÍ debe ser único
     },
     nombre_usuario: {
-      type: DataTypes.STRING,
-      allowNull: false,
-      unique: true
+      type: DataTypes.STRING(255),
+      allowNull: true
     },
-    contraseña: {
-      type: DataTypes.STRING,
-      allowNull: false
+    avatar_url: {
+      type: DataTypes.TEXT,
+      allowNull: true
+    },
+    rol: {
+      type: DataTypes.STRING(50),
+      allowNull: false,
+      defaultValue: 'inquilino'
+    },
+    perfil_completado: {
+      type: DataTypes.BOOLEAN,
+      allowNull: true,
+      defaultValue: false
     }
   }, {
     tableName: 'usuarios',
-    timestamps: false
+    timestamps: true,
+    underscored: false
   });
 
   return Usuario;
